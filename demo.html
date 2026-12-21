@@ -1,14 +1,962 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore a guided fictional AI Sales Advisor demonstration with verified eligibility rules, customer context, and human takeover."><title>Sales Advisor Decision Lab | AI Sales Advisor</title><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="demo-v2.css"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="shell nav-inner"><a class="brand" href="showcase.html"><span class="brand-icon">A<span>·</span></span><span>AI Sales Advisor <small>PROJECT SHOWCASE</small></span></a><nav aria-label="Main navigation"><a href="showcase.html">Overview</a><a aria-current="page" href="demo.html">Decision lab</a><a href="index.html">Project information</a><a href="privacy.html">Privacy</a></nav></div></header>
-<main id="main" class="shell lab-main">
-<div class="lab-heading"><div><div class="section-label">EXPLORE THE DECISION PROCESS</div><h1>You're the customer.<br><em>See how a sales advisor thinks.</em></h1><p>Try a guided journey with meaningful follow-ups, or test your own wording. Watch the recommendation and customer brief change.</p></div><div class="lab-badge">FICTIONAL INVENTORY · LOCAL BROWSER DEMO</div></div>
-<div class="lab-disclosure"><strong>A transparent simulation, not live AI.</strong> This interactive product decision lab uses fictional items and locally executed eligibility rules. It does not connect to Qwen, WhatsApp, customer records or external services. Free-text recognition is deliberately limited; the installed application uses Qwen for language interpretation.</div>
-<div class="journey" aria-label="Guided demonstrations"><div class="journey-head"><div><span class="section-label">START WITH A CUSTOMER STORY</span><h2>Choose a journey</h2></div><button type="button" class="small-btn" id="reset-chat">Reset conversation</button></div><div class="journey-cards"><button type="button" class="journey-card" data-journey="budget"><strong>01 · Find a laptop</strong><span>RM1,000 budget → exclude Dell → compare HP</span></button><button type="button" class="journey-card" data-journey="condition"><strong>02 · Change requirements</strong><span>Need a new laptop → see why options don't qualify</span></button><button type="button" class="journey-card" data-journey="stock"><strong>03 · Stock and trade-offs</strong><span>Ask for HP → check out-of-stock and price differences</span></button></div></div>
-<div class="lab-grid">
-<section class="lab-panel conversation" aria-label="Demo conversation"><div class="lab-panel-header"><div><h2>Customer conversation</h2><p><span class="status-light"></span><span id="handler-status">Advisor demonstration active</span></p></div><button class="small-btn" id="takeover" type="button">Take over</button></div><div class="thread" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="suggestions"><div class="suggestions-head"><strong>Suggested next questions</strong><span>Click to continue the story</span></div><div id="suggestion-list" class="suggestion-list"></div></div><form id="chat-form" class="chat-form"><label class="sr-only" for="customer-input">Write a fictional enquiry</label><input id="customer-input" type="text" maxlength="250" placeholder="Or try your own words…" autocomplete="off" required><button class="btn primary" type="submit">Ask ↗</button></form><p class="input-note">Limited text recognition. Unsupported questions receive an honest limitation notice, not a made-up answer.</p></section>
-<aside class="right-rail"><section class="lab-panel intelligence"><div class="lab-panel-header compact"><div><h2>Customer intelligence</h2><p>Updates as the conversation changes</p></div></div><div class="intel-content"><div class="intel-row"><span>Budget</span><strong id="sum-budget">Not stated</strong></div><div class="intel-row"><span>Preferred brand</span><strong id="sum-preferred">No preference</strong></div><div class="intel-row"><span>Excluded brands</span><strong id="sum-exclusions">None</strong></div><div class="intel-row"><span>Condition</span><strong id="sum-condition">Not specified</strong></div><div class="intel-row"><span>Current interest</span><strong id="sum-interest">Finding a laptop</strong></div><div class="next-step"><small>Next staff action</small><strong id="sum-action">Start a journey to see how constraints affect options.</strong></div><div class="proof-head"><h3>Catalogue eligibility</h3><span id="match-count">—</span></div><div id="decision-list" class="decision-list"></div></div></section><section class="lab-panel catalogue"><details><summary>View fictional inventory (5 items)</summary><div id="inventory-list"></div></details></section></aside>
-</div>
-<section class="lab-bottom"><div><div class="section-label">THIS IS JUST THE PUBLIC EXPERIENCE</div><h2>Want to test the real WhatsApp Advisor?</h2><p>The installed application uses a local Qwen model and read-only inventory integration. Request a supervised private walkthrough to see the actual system.</p></div><a class="btn primary" href="mailto:lukerayan@gmail.com?subject=AI%20Sales%20Advisor%20-%20Private%20Demo%20Request">Request live demo ↗</a></section>
-</main><footer><div class="shell footer-inner"><span>Browser simulation · Fictional inventory · No messages sent</span><div><a href="showcase.html">Project overview</a><a href="privacy.html">Privacy</a></div></div></footer><script src="demo-v2.js" defer></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Sales Advisor · Luke Rayan</title>
+<meta name="description" content="Try a fictional laptop enquiry and see how budget, preferences and stock affect the response. An interactive demo by Luke Rayan.">
+<style>
+:root{font:15px/1.45 "Inter","Segoe UI",system-ui,sans-serif;color:#122b3b;--green:#007264;--ink:#122b3b;--soft:#536979;--line:#dce6e9;--shadow:0 3px 7px #18344104,0 9px 26px #18344106}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 17% 54%,#dbf2ec 0,transparent 43%),#f4f7f9}
+.wrap{width:min(1130px,94%);margin:auto}
+button,a,input{font:inherit;color:inherit}
+button,a{cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s}
+button{background:none;border:none;padding:0;font-weight:600}
+a{text-decoration:none}
+button:active{transform:scale(.975)}
+button:disabled{cursor:default;opacity:.56}
+:focus-visible{outline:3px solid #c96818;outline-offset:3px}
+.skip{position:fixed;top:-100px;left:10px;z-index:9;background:white;padding:10px}
+.skip:focus{top:10px}
+svg,i{display:block;flex:none}
+i,button[data-icon]{line-height:0}
+svg{width:1.25em;height:1.25em}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav,nav,.identity,button,nav a,.chooser,.segments,.contact,.status,.desk-head,.caption,footer,footer span,.preferences small,.kicker,.mobile-switch{display:flex;align-items:center}
+.nav,.chooser,.desk-head,.caption,footer,.status{justify-content:space-between}
+.nav{height:72px}
+.identity{gap:12px}
+.logo,.avatar,#send,#close,.insight>i{display:grid;place-items:center}
+.logo{background:linear-gradient(140deg,#08a88a,#00645d);width:40px;height:40px;border-radius:13px;color:white;font-size:23px;box-shadow:inset 0 1px 2px #fff6}
+h1{font-size:21px;letter-spacing:-.75px}
+.tag,.label,.kicker,.columns,.hint{text-transform:uppercase;font-size:11px;letter-spacing:1.25px;font-weight:700}
+.tag{font-size:10px;letter-spacing:.95px;border-left:1px solid var(--line);padding:4px 0 4px 16px;color:#516976}
+nav,nav a,button,footer span,.preferences small,.kicker{gap:8px}
+nav a,nav button,#reset-chat{font-size:14px;min-height:42px;font-weight:600;color:#455c6c}
+nav{gap:24px}
+nav a{color:var(--green)}
+nav button:hover,nav a:hover,#reset-chat:hover,footer button:hover{color:#008776;text-decoration:underline}
+.chooser{margin:24px 0;gap:20px}
+.chooser .label,.hint{color:var(--soft)}
+.segments{gap:5px;margin-right:auto}
+.segments button,#takeover{padding:0 16px;justify-content:center;border:1px solid transparent;font-size:14px;color:#435c6c;border-radius:11px;min-height:43px}
+.segments button{gap:0}
+.segments button span{white-space:pre}
+.segments i{margin-right:8px}
+.segments button:hover{background:#fff}
+.segments [aria-pressed=true],.segments [aria-pressed=true]:hover{color:white;background:#093e40;box-shadow:0 3px 7px #093e4021}
+#workspace{display:grid;grid-template-columns:minmax(340px,382px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.phone{width:100%;position:relative;height:clamp(662px,calc(100vh - 228px),750px);height:clamp(662px,calc(100dvh - 228px),750px);padding:10px;border-radius:49px;background:linear-gradient(112deg,#68747a,#181e21 12%,#02070a 51%,#313a40 87%,#101415);box-shadow:0 26px 40px -22px #12393670,0 5px 12px #0b242c1f,inset 0 0 0 1px #111b20,inset 0 0 0 3px #757e81,inset 0 0 0 8px #12171a}
+.phone:before,.phone:after{content:"";position:absolute;background:#3f4b51;top:23%;height:50px;left:-2px;width:3px;border-radius:2px;box-shadow:0 62px #3f4b51}
+.phone:after{left:auto;right:-2px;top:31%;height:76px;box-shadow:none}
+.screen{height:100%;display:flex;flex-direction:column;border-radius:40px;overflow:hidden;background:#eef4f1;font-size:14px}
+.status,.contact{background:#054e48;color:#fff}
+.status{height:33px;padding:3px 24px 0;font-size:12px;font-weight:650;position:relative;flex:none}
+.status b{position:absolute;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:20px;background:#0a1012}
+.status svg{width:54px;height:14px}
+.contact{gap:11px;padding:9px 17px 13px}
+.avatar{width:39px;height:39px;background:#c1f1db;border-radius:50%;color:#075a52;font-size:18px}
+.contact strong{font-size:16px;letter-spacing:-.3px}
+.contact small{display:block;color:#d1efe9;font-size:12px}
+.contact button{margin-left:auto;min-width:36px;min-height:38px;justify-content:center}
+.thread{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#95b9af transparent;padding:12px;background-color:#e6efe8;background-image:url("data:image/svg+xml,%3Csvg width='66' height='66' viewBox='0 0 66 66' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239abfaf' opacity='.3' stroke-width='1.2'%3E%3Cpath d='M13 5l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM42 42l9-4 5 11-9 4zM31 27l3 3m-3 0 3-3'/%3E%3Ccircle cx='9' cy='49' r='3'/%3E%3Ccircle cx='54' cy='12' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+.day,.system{display:table;margin:0 auto 12px;text-align:center;background:#fffffff2;border-radius:10px;color:#486160;font-size:11px;padding:4px 10px;box-shadow:0 1px 3px #002c260d}
+.bubble{background:white;padding:9px 12px 6px;width:fit-content;max-width:91%;margin:0 0 9px;white-space:pre-line;overflow-wrap:anywhere;border-radius:4px 15px 15px;box-shadow:0 1px 2px #102a2e24;color:#182f36;animation:enter .22s ease-out}
+.customer{background:#c9f6d9;margin-left:auto;border-radius:15px 4px 15px 15px}
+.stamp{font-size:10px;color:#537067;text-align:right;display:block;margin-top:2px;line-height:1.3}
+.stamp b{color:#036c9a;letter-spacing:-3px;margin-left:6px;margin-right:3px}
+.product{background:#fff;width:91%;display:flex;gap:10px;align-items:center;min-height:78px;text-align:left;border-radius:13px;border:1px solid #d7e4e0;padding:8px;margin-bottom:5px;box-shadow:0 1px 2px #102a2e14;animation:enter .28s ease-out}
+.product:hover{border-color:#158a76;transform:translateY(-1px)}
+.product span{flex:1;min-width:0}
+.product small,.product strong{display:block}
+.product strong{font-size:13px}
+.product small{font-size:11px;color:var(--soft);font-weight:500}
+.product b{color:var(--green);font-size:15px}
+.product>i{color:#617674}
+.art{width:54px;height:auto}
+.product .art{width:27%;max-width:80px}
+.composer{padding:9px 11px 7px;background:#f9fbfa;border-top:1px solid #d8e4e1}
+.hint{font-size:10px;letter-spacing:1px;margin-bottom:6px}
+#suggestion-list,#chat-form{display:flex;gap:6px}
+#suggestion-list{flex-wrap:wrap;margin-bottom:9px}
+#suggestion-list button{font-size:12px;min-height:34px;border:1px solid #b8dad3;border-radius:20px;padding:5px 11px;background:white;color:#006858}
+#suggestion-list button:first-child{background:#d6f6e9;border-color:#8dd2bc}
+#suggestion-list button:hover{background:#c3f2e1}
+#customer-input{font-size:14px;min-width:0;flex:1;border-radius:28px;border:1px solid #d5e1e2;background:white;padding:10px 14px}
+#send{border-radius:50%;background:#007865;color:white;width:43px;height:43px;font-size:16px}
+#send:hover{background:#005548}
+.homebar{margin:10px auto 0;width:32%;height:4px;border-radius:6px;background:#14272d}
+.desk{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.kicker{font-size:11px;color:var(--green);letter-spacing:1.55px}
+.kicker span{height:7px;width:7px;border-radius:50%;background:#07987a;box-shadow:0 0 0 4px #d5f4ea;margin-left:4px}
+h2{font-size:clamp(29px,2.8vw,38px);letter-spacing:-1.55px;line-height:1.2;margin-top:5px}
+#takeover{background:white;border-color:#cadadd;box-shadow:var(--shadow)}
+#takeover:hover,#takeover[aria-pressed=true]{background:#103d40;color:white}
+.preferences,.catalogue{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:19px}
+.preferences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:17px 0}
+.preferences>div{padding:0 clamp(13px,1.55vw,23px);overflow-wrap:anywhere}
+.preferences>div+div{border-left:1px solid var(--line)}
+.preferences small{color:var(--soft);font-weight:500;font-size:13px}
+.preferences i{color:#078473}
+.preferences strong{display:block;font-size:clamp(15px,1.25vw,18px);margin-top:5px;letter-spacing:-.5px}
+.caption{padding:17px 22px}
+h3{font-size:19px;letter-spacing:-.55px}
+#match-count{color:#006752;font-size:13px;font-weight:700}
+.columns,.row{display:grid;grid-template-columns:minmax(0,1fr) 14% 13% 27%;gap:0;padding:0 21px}
+.columns{background:#f5f8f9;color:#59707f;font-size:10px;letter-spacing:1px;padding-block:8px;border-block:1px solid #e7edef}
+.row{width:100%;text-align:left;font-size:14px;min-height:59px;font-weight:600;position:relative}
+.row+.row{border-top:1px solid #eaf0f2}
+.row:last-child{border-radius:0 0 19px 19px}
+.row{align-items:center;cursor:default}
+.model{display:flex;align-items:center;gap:12px;padding:7px 5px 7px 0}
+.model small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.stock{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.result{display:flex;justify-content:space-between;align-items:center;gap:2px;color:#657b88}
+.badge{border-radius:24px;display:flex;gap:5px;align-items:center;padding:5px 10px;font-weight:600;font-size:12px;background:#eff2f5;color:#4b6070}
+.badge.good{background:#dff8ec;color:#006548}
+.badge.warning{background:#fff2d9;color:#805006}
+.badge.empty{background:#ffebeb;color:#9c3640}
+.insight{border-radius:18px;color:#fff;background:linear-gradient(115deg,#073639,#075b55);position:relative;isolation:isolate;overflow:hidden;padding:18px 22px;display:flex;gap:15px;align-items:center}
+.insight:after{content:"";position:absolute;inset:0 0 0 55%;background:repeating-radial-gradient(ellipse 120% 230% at 115% 160%,transparent 0 10px,#89f3cc45 11px 11.65px);mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+.insight>i{font-size:20px;background:#aaffda18;border:1px solid #aaffda28;border-radius:13px;width:42px;height:42px;color:#96f6d0}
+.insight .label{color:#a5f1dc;font-size:10px;letter-spacing:1.5px}
+.insight p{font-size:15px;font-weight:500;max-width:53ch;margin-top:4px;text-wrap:pretty}
+footer{padding:24px 0;font-size:12px;color:var(--soft);gap:15px}
+footer button{color:#285d5c;min-height:38px}
+.mobile-switch{display:none}
+dialog{border:0;border-radius:24px;width:min(445px,94vw);padding:30px;color:var(--ink);box-shadow:0 18px 70px #071e3655}
+dialog::backdrop{background:#10243670;backdrop-filter:blur(4px)}
+dialog h2{font-size:26px;margin:8px 20px 12px 0}
+dialog p{margin:12px 0;color:#405869}
+dialog a{color:var(--green);text-decoration:underline}
+dialog .art{width:65%;margin:8px auto 20px}
+dialog .label{color:var(--green)}
+#close{position:absolute;top:14px;right:14px;background:#eff5f5;border-radius:50%;width:38px;height:38px}
+#detail-body button{min-height:44px;background:var(--green);color:white;padding:10px 16px;border-radius:10px;margin-top:16px}
+.typing{display:flex;gap:4px;padding:14px}
+.typing b{background:var(--green);border-radius:50%;height:6px;width:6px;animation:dot .55s infinite alternate}
+.typing b:nth-child(2){animation-delay:.12s}
+.typing b:nth-child(3){animation-delay:.24s}
+@keyframes dot{to{opacity:.3;transform:translateY(-4px)}}
+@keyframes enter{from{opacity:.3;transform:translateY(6px)}}
+@keyframes changed{from{background-color:#bff5e2}}
+.changed{animation:changed .7s ease-out}
+@media(max-height:825px) and (min-width:901px){
+.nav{height:58px}.chooser{margin:12px 0}.phone{height:clamp(585px,calc(100vh - 146px),665px);height:clamp(585px,calc(100dvh - 146px),665px)}.desk{gap:11px}.preferences{padding:12px 0}.caption{padding:12px 20px}.row{min-height:52px}.model{padding-block:5px}.insight{padding:13px 18px}h2{font-size:30px}.thread{padding:9px}.day{display:none}.product{min-height:67px;padding:6px}.bubble{margin-bottom:6px}.status{height:28px}.contact{padding-block:6px}.composer{padding-top:6px}.homebar{margin-top:6px}footer{padding:9px 0}}
+@media(min-width:901px) and (max-width:1100px){
+#workspace{grid-template-columns:340px minmax(0,1fr);gap:24px}.columns,.row{padding-inline:11px;grid-template-columns:43% 15% 12% 30%}.row{font-size:13px}.model{gap:6px}.model .art{width:42px}.badge{padding:5px 6px;font-size:11px}.result>i{display:none}.preferences>div{padding-inline:12px}}
+@media(max-width:900px){
+.wrap{width:min(690px,94%)}.nav{height:62px}.tag,.chooser>.label{display:none}.chooser{margin:14px 0;gap:8px}
+#workspace{display:block}#workspace:not(.business) .desk,#workspace.business .phone{display:none}
+.mobile-switch{display:flex;background:#e2ebec;border-radius:12px;padding:4px;margin-bottom:14px;position:sticky;top:4px;z-index:2}
+.mobile-switch button{min-height:40px;justify-content:center;flex:1;border-radius:9px;font-size:14px}
+.mobile-switch [aria-pressed=true]{background:white;box-shadow:0 1px 5px #20304720}
+#mini{font-size:11px;color:white;background:#006d60;padding:2px 7px;border-radius:10px}
+.phone{max-width:405px;margin:auto;height:clamp(575px,calc(100vh - 205px),740px);height:clamp(575px,calc(100dvh - 205px),740px)}.segments button{padding:0 10px}
+footer{flex-wrap:wrap;justify-content:center;padding:14px 0;gap:4px;text-align:center}
+}
+@media(max-width:650px){
+nav{gap:14px}nav button,nav a{font-size:12px;gap:4px}
+h1{font-size:17px}.identity{gap:7px}.logo{width:32px;height:32px;font-size:19px}
+#help{font-size:0;gap:0}#help svg{font-size:17px}
+.segments{gap:1px}.segments button{font-size:13px;padding:0 10px;min-height:40px}.segments button span,.segments i{display:none}
+.chooser{margin:6px 0}.mobile-switch{margin-bottom:10px}
+#reset-chat{font-size:12px;gap:5px}
+.phone{box-shadow:none;max-width:none;background:none;padding:0;height:clamp(490px,calc(100vh - 190px),736px);height:clamp(490px,calc(100dvh - 190px),736px)}
+.screen{border-radius:20px;border:1px solid #cddbd9}.phone:before,.phone:after,.status{display:none}
+.contact{padding-block:9px}.homebar{display:none}.composer{padding-bottom:10px}
+#customer-input{font-size:16px}.desk{gap:12px}.desk-head{padding:5px 0}
+h2{font-size:24px;letter-spacing:-1px}#takeover{font-size:12px;padding:0 10px}
+.preferences{padding:12px 0}.preferences>div{padding:0 9px}.preferences strong{font-size:14px}.preferences small{font-size:12px}.preferences i,.columns{display:none}
+.caption{padding:13px;border-bottom:1px solid var(--line)}h3{font-size:17px}
+.row{grid-template-columns:1fr auto;padding:9px 12px;font-size:13px}.model{grid-row:1/3;gap:7px;padding:0}.model .art{width:44px}.model small{font-size:11px}
+.price{grid-column:2;text-align:right}.stock{display:none}.result{justify-content:end;margin-top:3px}.badge{font-size:11px;padding:4px 7px}
+.insight{padding:14px;gap:10px}.insight p{font-size:14px}.insight>i{display:none}footer span{font-size:11px}
+}
+@media(max-width:380px){.segments button{padding:0 7px;font-size:12px}.model .art{width:32px}.product{width:100%}.thread{padding:8px}#reset-chat i{display:none}#takeover i{display:none}.desk-head h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){#suggestion-list button{min-height:40px}.contact button{min-height:40px}}
+@media(max-width:650px){.screen{font-size:14px}.thread{padding-block:10px}.product{min-height:67px;padding:6px}.day{display:none}.contact{padding-block:6px}.hint{margin-bottom:4px}}
+@media(max-width:360px){.product .art{width:23%}.product{gap:6px}.composer{padding-inline:7px}#suggestion-list button{padding-inline:8px}.preferences small{font-size:11px}}
+@media(max-height:690px) and (max-width:650px){.phone{height:540px}.mobile-switch{position:static}}
+
+/* The walkthrough controls sit outside the simulated messaging surface. */
+[hidden]{display:none!important}
+:root{color-scheme:light}
+dialog{background:#fff;color:#122b3b;border:1px solid #cbdadf}
+dialog h2{color:#102b3b}
+dialog p{color:#354e5c}
+dialog .label,dialog a{color:#00685c}
+#close{color:#102b3b}
+@media(prefers-color-scheme:dark){
+ dialog{background:#102636;border-color:#476176;color:#f6fbff;color-scheme:dark}
+ dialog h2{color:#f6fbff}
+ dialog p{color:#d9e8f1}
+ dialog .label,dialog a{color:#86e9cd}
+ #detail-body button{background:#95efda;color:#093731}
+}
+.coach{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0}
+.story{flex:1;max-width:670px}
+.story h2{font-size:clamp(22px,2vw,29px);letter-spacing:-.9px;margin:.22em 0}
+.story p{color:#43596a;font-size:14px;text-wrap:pretty}
+.controls,#shortcuts{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.controls{max-width:44%;justify-content:flex-end}
+.controls button,.controls a{font-size:14px;font-weight:600;min-height:44px}
+#advance{justify-content:center;padding:11px 18px;color:white;background:#006f60;border-radius:12px;box-shadow:0 3px 8px #034f4420}
+#advance:after{content:'→';font-size:17px}
+#advance:hover{background:#00594e}
+#explore,#more-projects{color:#006459}
+#explore:hover,#more-projects:hover{text-decoration:underline}
+#track{display:flex;gap:4px;margin-top:10px}
+#track span{height:4px;flex:1;background:#cbdcde;border-radius:4px}
+#track .filled{background:#00836d}
+#shortcuts{margin:0 0 16px}
+#shortcuts .hint,#suggestion-list{margin:0}
+#shortcuts button{min-height:42px}
+.scripted .phone{height:clamp(535px,calc(100vh - 272px),660px);height:clamp(535px,calc(100dvh - 272px),660px)}
+.scripted .composer{padding:0 0 8px;background:#e6efe8;border:0}
+.scripted .thread{padding-top:20px}
+.bubble{line-height:1.5}
+.desk .kicker{font-size:10px;letter-spacing:1px}
+@media(min-width:901px) and (max-height:825px){
+ .coach{padding:12px 0}.story h2{font-size:23px}.story p{font-size:13px}
+ .scripted .phone{height:clamp(535px,calc(100vh - 210px),620px);height:clamp(535px,calc(100dvh - 210px),620px)}
+}
+@media(max-width:1100px){.controls{gap:9px}.controls button,.controls a{font-size:13px}#advance{padding:9px 13px}}
+@media(max-width:900px){
+ .coach{display:block;padding:15px 0}
+ .controls{max-width:none;justify-content:flex-start;margin-top:10px}
+ .story p{font-size:13px}
+ .story h2{font-size:22px}
+ .mobile-switch{margin-bottom:9px}
+ .phone,.scripted .phone{height:clamp(420px,calc(100vh - 325px),650px);height:clamp(420px,calc(100dvh - 325px),650px)}
+ #shortcuts{gap:5px;margin-bottom:9px}
+ #shortcuts button{min-height:39px}
+ .scripted .thread{padding-top:11px}
+}
+@media(max-width:650px){
+ .scripted .composer{display:none}
+ .controls{gap:6px 13px}
+ #reset-chat{font-size:12px;min-height:36px}
+ .controls #advance{font-size:13px;padding-inline:11px}
+ .controls #explore{font-size:12px}
+ .story h2{letter-spacing:-.55px}
+ .phone,.scripted .phone{height:clamp(365px,calc(100vh - 319px),600px);height:clamp(365px,calc(100dvh - 319px),600px)}
+ .coach{padding-block:11px}
+ .thread{overscroll-behavior:auto}
+}
+@media(max-width:390px){.controls #advance{flex:1 0 100%}.controls{gap:1px 18px}.controls #explore{min-height:36px}}
+
+#start-slot{display:contents}
+#reply-panel{flex:none;background:#f6fffc;border-top:1px solid #afd6ca;padding:10px 16px 12px;text-align:center}
+#turn-label{font-size:12px;font-weight:700;color:#006451;letter-spacing:.04em;margin-bottom:6px}
+#reply-panel #advance{width:100%;min-height:48px;white-space:normal;line-height:1.3;font-size:14px;padding:10px 12px;gap:8px}
+#reply-panel #advance:after{content:"";flex:none;width:17px;height:17px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%,0 59%,64% 50%,0 41%)}
+#reply-panel #advance:disabled:after{display:none}
+#reply-panel #advance:focus-visible{outline:3px solid #142f45;outline-offset:2px}
+#reply-panel:not([hidden])+.composer{background:#f6fffc}
+@media(max-width:650px){#reply-panel{padding:9px 12px 16px}.scripted:not(.ended) .phone:has(#reply-panel:not([hidden])){min-height:430px}}
+
+#chat-form{flex-wrap:wrap;align-items:center}
+#send-hint{flex:0 0 100%;font-size:12px;line-height:1.35;color:#28564f;text-align:center}
+#send{width:auto;min-width:64px;padding:0 13px;border-radius:24px;font-size:14px;min-height:44px}
+#customer-input{color:#172f40;caret-color:#007865}
+#customer-input:focus{outline:2px solid #007865;outline-offset:1px}
+#workspace:not(.scripted) .composer{flex:none}
+
+.composer #shortcuts{margin:0 0 7px;gap:0}
+#shortcuts .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#shortcuts #suggestion-list{width:100%;gap:5px;justify-content:center;flex-wrap:wrap}
+#shortcuts #suggestion-list button{min-height:36px;padding:5px 9px;font-size:12px;line-height:1.25;flex:1 1 0}
+#send-hint{font-size:11px}
+@media(min-width:901px){
+ #workspace:not(.scripted) .phone{height:clamp(525px,calc(100vh - 210px),720px);height:clamp(525px,calc(100dvh - 210px),720px)}
+ .coach{padding-block:14px}
+ .desk{gap:12px}
+ .row{min-height:54px}
+ .insight{padding-block:14px}
+}
+@media(min-width:901px) and (max-height:820px){
+ .coach{padding-block:9px}
+ .desk{gap:8px}
+ .desk-head h2{font-size:26px}
+ .preferences,.caption,.insight{padding-block:9px}
+ .insight p{font-size:14px}
+ .row{min-height:47px}
+ .columns{padding-block:5px}
+ #workspace:not(.scripted) .phone{height:clamp(508px,calc(100vh - 192px),620px);height:clamp(508px,calc(100dvh - 192px),620px)}
+ .contact{padding-block:7px}
+ .thread{padding-block:10px}
+}
+@media(max-width:900px){
+ #workspace:not(.scripted) .phone{height:clamp(480px,calc(100vh - 275px),660px);height:clamp(480px,calc(100dvh - 275px),660px)}
+ #shortcuts #suggestion-list button{min-height:42px;padding-inline:5px}
+}
+@media(prefers-reduced-motion:no-preference){.preferences strong.changed,.row.changed .badge{animation:changed .95s ease-out}}
+
+#explore-slot{display:contents}
+.coach.welcoming .controls{display:none}
+.coach.welcoming .story{max-width:100%}
+#welcome{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:16px;background:radial-gradient(ellipse at 65% 52%,#bcf2df,transparent 75%),#e6efe8;padding:18px 16px;color:#153c39}
+#welcome>*{flex:none}
+.intro-message{background:white;align-self:flex-start;max-width:88%;padding:12px 15px;line-height:1.45;border-radius:4px 16px 16px;box-shadow:0 2px 4px #07272312}
+.launch-card{background:#ffffffed;border:1px solid #b4ded2;box-shadow:0 10px 26px #01493e15;border-radius:20px;padding:20px 16px 16px;text-align:center}
+.launch-kicker{text-transform:uppercase;font-weight:750;font-size:11px;letter-spacing:1.5px;color:#006457}
+#first-message{font-size:17px;line-height:1.36;font-weight:600;margin:8px auto 18px;max-width:25ch;text-wrap:balance}
+#launch-action #advance{width:100%;min-height:59px;font-size:19px;font-weight:750;letter-spacing:-.3px;gap:11px;color:white;background:linear-gradient(115deg,#00816c,#005950);border-radius:15px;box-shadow:0 6px 16px #006c5e38;transition:transform .18s,box-shadow .18s}
+#launch-action #advance:before{content:"";display:block;width:14px;height:16px;background:white;clip-path:polygon(0 0,100% 50%,0 100%)}
+#launch-action #advance:after{display:none}
+#launch-action #advance:hover{transform:translateY(-2px);box-shadow:0 8px 20px #006c5e50}
+#launch-action #advance:active{transform:translateY(1px)}
+#launch-note{display:block;color:#415e5b;font-size:12px;margin-top:14px}
+#launch-alt #explore{margin:auto;min-height:44px;padding:0 12px;font-size:14px}
+@keyframes invite{0%{box-shadow:0 0 0 0 #00876e59}100%{box-shadow:0 0 0 12px #00876e00}}
+@media(prefers-reduced-motion:no-preference){#launch-action #advance{animation:invite 1.3s .4s 2}}
+@media(max-width:900px){
+ #workspace.scripted.welcoming .phone{height:clamp(378px,calc(100vh - 225px),550px);height:clamp(378px,calc(100dvh - 225px),550px)}
+ #welcome{justify-content:flex-start;padding:14px 12px;gap:10px}
+ .launch-card{padding:14px 12px}
+ #first-message{font-size:16px;margin:5px auto 13px}
+ #launch-note{margin-top:10px}
+ #launch-action #advance{min-height:54px}
+}
+@media(max-width:650px) and (max-height:690px){
+ .coach.welcoming .story p{display:none}
+ #welcome{gap:6px;padding:9px}
+ .intro-message{padding:8px 12px}
+ .launch-card{padding:10px}
+ #launch-note{font-size:11px}
+}
+
+.desk-note{color:#425e6c;font-size:13px;line-height:1.4;margin:4px 0 0}
+.result .badge{border-radius:0;background:transparent;padding:3px 0;font-weight:600}
+.result .available{color:#45616c}
+.row .model{min-width:0}
+#takeover{flex:none}
+@media(max-width:650px){.desk-head{flex-wrap:wrap;gap:6px}.desk-note{font-size:12px}}
+
+</style>
+
+<script>
+if(typeof Element!=='undefined' && !Element.prototype.replaceChildren){
+ Element.prototype.replaceChildren=function(...nodes){this.textContent='';this.append(...nodes)};
+}
+"use strict";
+// Transparent browser-only sales decision lab. No AI, network, storage or real customer data.
+const CATALOGUE=Object.freeze([
+ {id:'dell',brand:'Dell',model:'Latitude 5420',price:930,ram:8,storage:'256GB SSD',condition:'Refurbished',stock:4},
+ {id:'hp',brand:'HP',model:'EliteBook 840',price:1000,ram:8,storage:'256GB SSD',condition:'Refurbished',stock:5},
+ {id:'lenovo',brand:'Lenovo',model:'ThinkPad T14',price:1350,ram:16,storage:'512GB SSD',condition:'Refurbished',stock:3},
+ {id:'acer',brand:'Acer',model:'Aspire 5',price:1700,ram:8,storage:'512GB SSD',condition:'New',stock:2},
+ {id:'probook',brand:'HP',model:'ProBook 440',price:1490,ram:16,storage:'512GB SSD',condition:'Refurbished',stock:0}
+]);
+const $=id=>document.getElementById(id);
+const money=n=>'RM'+n.toLocaleString('en-MY');
+const BRAND_RE='dell|hp|lenovo|acer';
+function fresh(){return {strict:false,budget:null,excluded:new Set(),preferred:null,newOnly:false,handler:'advisor',journey:null,turn:0,interest:'Finding a laptop',selected:null,lastIntent:'',lastEnquiry:''};}
+let state=fresh();
+function eligible(item,s=state){const reasons=[];if(item.stock<=0)reasons.push('out of stock');if(s.budget!==null&&item.price>s.budget)reasons.push('above budget');if(s.strict&&item.price===s.budget)reasons.push('equals the strict upper limit');if(s.excluded.has(item.brand.toLowerCase()))reasons.push('excluded brand');if(s.preferred&&item.brand.toLowerCase()!==s.preferred)reasons.push('not preferred brand');if(s.newOnly&&item.condition!=='New')reasons.push('not verified new');return reasons;}
+function matches(){return CATALOGUE.filter(x=>eligible(x).length===0).sort((a,b)=>a.price-b.price);}
+function parse(text){
+ text=text.replace(/\b(rm\s*)?(\d+(?:\.\d{1,3})?)\s*k\b/gi,(_,rm,n)=>(rm?'RM':'')+Math.round(Number(n)*1000));
+ if(/^\d{3,5}$/.test(text))text='RM'+text;
+ const low=text.toLowerCase().replace(/[’]/g,"'");let understood=false;let intent='';let changed=false;const brandNames=['dell','hp','lenovo','acer'];
+ // Reject unsupported combinations before altering the active filters.
+ if(/\b(asus|apple|macbook|msi|samsung|huawei)\b/.test(low))return {understood:true,intent:'unknownBrand',changed:false};
+ if(/\b(?:at least|above|more than|between|minimum|over|not under|not below|phones?|tablets?|gaming|touchscreen|desktops?|monitors?|printers?|ram|ssd)\b|\d+\s*(?:gb|tb)\b/.test(low.replace(/no more than/g,'')))return {understood:false};
+ const limits=[...low.matchAll(/\b(?:(under|below|less than|up to|no more than|at most|max(?:imum)?|budget(?:\s+is|\s+of|\s*:)?|bawah|kurang(?:\s+daripada)?|sehingga)\s*(?:rm\s*)?|rm\s*)(\d+(?:,\d{3})*(?:\.\d{1,2})?)\b/g)];
+ if(limits.length>1||(/\brm\s*\d/i.test(low)&&!limits.length))return {understood:false};
+ if(limits.length){
+   const [,operator,amount]=limits[0];
+   const n=Number(amount.replace(/,/g,''));
+   if(n<=0||n>50000||/\d,\d{1,2}\b/.test(low))return {understood:false};
+   state.strict=/^(under|below|less than|bawah|kurang( daripada)?)$/.test(operator);
+   state.budget=n;understood=true;changed=true;intent='budget';
+ }
+ if(/(?:no budget|any budget|budget doesn't matter|regardless of budget)/.test(low)){state.strict=false;state.budget=null;understood=true;changed=true;intent='budget';}
+ const excluded=/\b(?:exclude|excluding|besides|except|other than|not|no|avoid|without|selain|bukan|tak nak|jangan|don't want|do not want|dont want)\s+(?:(?:a|an|the|any|brand|brands|model|models|laptops?|computers?)\s+)*((?:dell|hp|lenovo|acer)\b(?:\s*(?:,\s*(?:and\s+)?|and\s+|or\s+)(?:dell|hp|lenovo|acer)\b)*)/g;
+ for(const match of low.matchAll(excluded)){
+   for(const brand of match[1].match(/dell|hp|lenovo|acer/g)){
+     state.excluded.add(brand);
+     if(state.preferred===brand)state.preferred=null;
+   }
+   understood=true;changed=true;intent='exclusion';
+ }
+ if(/\bany brand\b/.test(low)){state.preferred=null;understood=true;intent='preference';}
+ for(const brand of brandNames){const accept=new RegExp('\\b'+brand+'\\s+(?:is\\s+)?(?:fine|ok|okay|acceptable|works|is good)|(?:actually|now)\\s+(?:i\\s+)?(?:want|prefer|like)\\s+'+brand,'i');if(accept.test(low)){state.excluded.delete(brand);if(/(?:want|prefer|like) /.test(low))state.preferred=brand;understood=true;changed=true;intent='reversal';}}
+ const prefer=low.match(/\b(?:show me|looking for|want|prefer|need|do you have|any|have any)\s+(?:(?:a|some|the|other|different)\s+)?(dell|hp|lenovo|acer)\b/);
+ if(prefer&&!state.excluded.has(prefer[1])){state.preferred=prefer[1];understood=true;changed=true;intent='preference';}
+ if(/(?:don't|do not|dont|no|not|avoid|without|tak nak|bukan)\s+(?:(?:any|a)\s+)?(?:refurbished|used|second[- ]?hand)/.test(low)||/\b(?:brand new|new only|only new|new ones?|new units?|new laptops?)\b/.test(low)){state.newOnly=true;understood=true;changed=true;intent='condition';}
+ if(/(?:refurbished|used|second[- ]?hand)\s+(?:is\s+)?(?:fine|okay|ok|acceptable)/.test(low)){state.newOnly=false;understood=true;changed=true;intent='condition';}
+ if(/\b(compare|comparison|difference|versus|vs\.?|better option|which is better)\b/.test(low)){understood=true;intent='compare';}
+ if(/\b(stock|available|availability|in stock|left|units?)\b/.test(low)){understood=true;intent='stock';}
+ if(/\b(why|reason|how come|doesn't match|not available)\b/.test(low)){understood=true;intent='why';}
+ if(/\b(price|cost|how much|cheaper|expensive)\b/.test(low)){understood=true;intent='price';}
+ if(/\b(hi|hello|hey|good morning|hai|salam)\b/.test(low)&&!understood){understood=true;intent='greeting';}
+ if(/\b(laptop|notebook|computer|komputer)\b/.test(low)&&!understood){understood=true;intent='discover';}
+ // A named but unknown brand should not be hallucinated into an alternative.
+ if(/\b(asus|apple|macbook|msi|samsung|huawei)\b/.test(low)&&!understood){understood=true;intent='unknownBrand';}
+ if(!intent&&changed)intent='discover';
+ return {understood,intent,changed};
+}
+function budgetLabel(){return (state.strict?'Below ':'Up to ')+money(state.budget)}
+function describe(p){return `${p.brand} ${p.model} — ${money(p.price)}\n${p.ram}GB RAM · ${p.storage} · ${p.condition} · ${p.stock} fictional units listed`}
+function explainNoMatch(){const r=[];if(state.budget!==null)r.push(budgetLabel());if(state.excluded.size)r.push('excluding '+[...state.excluded].map(b=>b.toUpperCase()).join(', '));if(state.preferred)r.push('preferring '+state.preferred.toUpperCase());if(state.newOnly)r.push('verified new units only');let txt=`There are no verified fictional in-stock laptops matching ${r.length?r.join('; '):'those requirements'}.`;
+ if(state.newOnly&&!state.excluded.has('acer')&&!state.preferred&&state.budget!==null)txt+=' The only new model here is the Acer Aspire 5 at RM1,700; it falls outside the price limit.';
+ else if(state.budget!==null&&state.budget<930)txt+=' The lowest-price listed in-stock laptop is RM930.';
+ else txt+=' You can adjust a restriction, or request staff assistance.';
+ return txt;
+}
+function response(intent){const items=matches();if(state.handler==='staff')return {text:'Staff has taken over this demonstration. No automatic answer is generated. Return control to the simulated Advisor to continue.',status:'Staff ownership'};
+ if(intent==='greeting')return {text:'Welcome! Tell me your budget, preferred brand, or whether you need a new laptop. I will check those requirements against the fictional catalogue.',status:'Need customer requirements'};
+ if(intent==='unknownBrand')return {text:'That brand is not in this fictional catalogue. I cannot verify its price or availability here. You can compare the listed Dell, HP, Lenovo and Acer models instead.',status:'Unavailable catalogue brand'};
+ if(intent==='compare'){
+ if(items.length<2)return {text:items.length===1?`Only ${items[0].brand} ${items[0].model} currently matches your restrictions, so there is no second eligible product to compare. You could change the budget or exclusions.`:explainNoMatch(),status:'Insufficient eligible options'};
+ const [a,b]=items;return {text:`Let's compare the two lowest-priced eligible laptops:\n\n${a.brand} ${a.model}: ${money(a.price)}, ${a.ram}GB RAM, ${a.storage}.\n${b.brand} ${b.model}: ${money(b.price)}, ${b.ram}GB RAM, ${b.storage}.\n\nThe ${b.brand} option costs ${money(b.price-a.price)} more${b.ram>a.ram?` and adds ${b.ram-a.ram}GB RAM`:''}. Both are listed as ${a.condition===b.condition?a.condition.toLowerCase():'having different conditions'}. Which matters more—price or memory?`,status:'Verified comparison'};
+ }
+ if(intent==='why'){
+ const rejected=CATALOGUE.map(p=>({p,reasons:eligible(p)})).filter(x=>x.reasons.length>0);
+ return {text:rejected.length?'Here is why some models do not qualify:\n\n'+rejected.map(x=>`${x.p.brand} ${x.p.model}: ${x.reasons.join(', ')}.`).join('\n')+'\n\nThese checks use the fictional catalogue, not an AI guess.':'All five fictional records currently meet the active filters (where in stock).',status:'Eligibility explained'};
+ }
+ if(intent==='stock'&&items.length)return {text:'Stock is checked from the fictional catalogue:\n\n'+items.slice(0,3).map(p=>`${p.brand} ${p.model}: ${p.stock} units listed · ${money(p.price)}`).join('\n')+'\n\nFor a real sale, staff would reconfirm availability.',status:'Fictional stock checked'};
+ if(!items.length)return {text:explainNoMatch(),status:'No eligible inventory'};
+ const list=items.slice(0,2);let intro='';if(intent==='exclusion')intro='Understood. I have removed the excluded brand from the eligible options. ';
+ else if(intent==='reversal')intro='Got it—I have updated your brand preference. ';
+ else if(intent==='condition')intro='I have applied your condition requirement. ';
+ else if(intent==='budget')intro='Your updated budget is now applied. ';
+ else if(intent==='price')intro='Here are the current fictional prices for eligible stock. ';
+ else if(intent==='preference')intro='I checked the brand you requested. ';
+ else intro='I checked the available fictional inventory. ';
+ const text=intro+(list.length===1?'One model qualifies:':'The closest matching options are:')+'\n\n'+list.map((p,i)=>`${i+1}. ${describe(p)}`).join('\n\n')+(items.length>1?'\n\nCompare these options or check stock?':'\n\nCheck stock or adjust your requirements?');return {text,status:'Inventory-filtered recommendation'};
+}
+function suggestions(){if(state.handler==='staff')return ['Return to AI'];if(state.turn===0)return ['I need a laptop up to RM1,000','Show me HP laptops under RM1,500','I only want new laptops'];const all=[];const items=matches();
+ if(state.lastIntent==='unsupported'||state.lastIntent==='unknownBrand')return ['My budget is RM1,000','Show me HP laptops','I only want new laptops'];
+ if(!items.length&&state.budget!==null)all.push('Any budget');
+ if(items.length===1)all.push('Check stock');
+ if(state.preferred)all.push('Any brand');
+ for(const brand of state.excluded)all.push(brand.toUpperCase()+' is fine now');
+ if(!state.excluded.has('dell'))all.push('Anything besides Dell?');if(!state.newOnly)all.push('No refurbished laptops');else all.push('Refurbished is okay');if(state.budget!==1000)all.push('My budget is RM1,000');else all.push('Increase budget to RM1,800');if(items.length>=2)all.push('Compare these options');all.push('Why were other models excluded?');return [...new Set(all)].slice(0,7);}
+// Exposed for offline QA tests only when executed in a Node VM context.
+if(typeof module!=='undefined'&&module.exports)module.exports={suggestions,CATALOGUE,fresh,eligible,matches,parse,response,resetForTests:()=>{state=fresh()},getState:()=>state};
+
+// Inline vector icons keep the offline review identical to the hosted demo.
+const paths={
+ logo:'M13 3H8a5 5 0 0 0-5 5v13l5-4h6a5 5 0 0 0 5-5 M8 12l3-6 3 6m-5-2h4M19 2v6m-3-3h6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3h.01',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v5m0-9h.01',
+ back:'M20 12H4m7-7-7 7 7 7',arrow:'M5 19 19 5M6 5h13v13',close:'M6 6l12 12M6 18 18 6',
+ wallet:'M4 7h15a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6q0-2 2-2h12v3m4 4h-5a2.5 2.5 0 0 0 0 5h5',
+ sliders:'M3 7h4m5 0h9M3 17h10m5 0h3M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m6 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M8 4.5l9 5',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ bag:'M4 7h16l1 14H3zM8 9V6a4 4 0 1 1 8 0v3',
+ send:'M21 3 3 10l7 4 4 7zM10 14 21 3',
+ user:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-1a6 6 0 0 1 6-5h4q5 0 6 6m1-15v6m-3-3h6',
+ tag:'M3 4v8l9 9 9-9-9-9H4zM8 8h.2',
+ star:'M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z',
+ spark:'M10 3q1 9 9 10-8 1-9 9-1-8-8-9 7-1 8-10M19 2v6m-3-3h6',
+ right:'M9 5l7 7-7 7',check:'m5 12 4 4L19 6',minus:'M5 12h14'
+};
+function icon(name){
+ if(name==='signal')return '<svg viewBox="0 0 60 15" fill="currentColor" aria-hidden="true"><path d="M1 13V9h3v4zm4 0V7h3v6zm4 0V5h3v8zm4 0V2h3v11zM20 5q8-7 16 0l-2 2q-6-5-12 0zM23 8q5-4 10 0l-2 2q-3-2-6 0zM26 11q2-2 4 0l-2 2z"/><rect x="40" y="3" width="17" height="9" rx="2" fill="none" stroke="currentColor"/><rect x="42" y="5" width="13" height="5" rx="1"/><path d="M59 6h1v3h-1z"/></svg>';
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+}
+let artIndex=0;
+const palette={
+ dell:['#202758','#2356f6','#74e2ff','#c1fdff'],
+ hp:['#15224d','#6b3ff6','#ed92fa','#ffe1be'],
+ lenovo:['#411749','#be254f','#fe935e','#ffeb9c'],
+ acer:['#083749','#087e81','#67e1a0','#f4ff98'],
+ probook:['#42255e','#8045ab','#65a8ff','#f5cbfa']
+};
+// Illustrated devices. Each instance needs unique gradient and clip references.
+function laptop(p){
+ const k='device'+(++artIndex), c=palette[p.id], dark=p.id==='lenovo';
+ const wave=CATALOGUE.indexOf(p)*4;
+ return `<svg class="art" viewBox="0 0 180 116" aria-hidden="true">
+ <defs>
+ <linearGradient id="${k}rim"><stop stop-color="#5d6b74"/><stop offset=".13" stop-color="#eef4fb"/><stop offset=".56" stop-color="#a1aeba"/><stop offset=".9" stop-color="#eff1f4"/><stop offset="1" stop-color="#596a73"/></linearGradient>
+ <linearGradient id="${k}screen" x2=".7" y2="1"><stop stop-color="${c[0]}"/><stop offset=".57" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
+ <linearGradient id="${k}fold" x2=".25" y2="1"><stop stop-color="${c[3]}"/><stop offset=".17" stop-color="${c[2]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient>
+ <clipPath id="${k}clip"><rect x="23" y="11" width="134" height="79" rx="2"/></clipPath>
+ </defs>
+ <ellipse cx="90" cy="106" rx="85" ry="5" fill="#0a2435" opacity=".14"/>
+ <rect x="18" y="5" width="144" height="92" rx="6" fill="#131d28" stroke="#606f7d" stroke-width="1.7"/>
+ <circle cx="90" cy="8.2" r="1.1" fill="#939faa"/>
+ <g clip-path="url(#${k}clip)"><rect x="23" y="11" width="134" height="79" fill="url(#${k}screen)"/>
+ <g transform="rotate(${wave-8} 90 50)">
+ <path fill="url(#${k}fold)" d="M0 97 Q45 -23 83 47 T185 -2V120H0Z"/>
+ <path fill="url(#${k}fold)" d="M0 100C66 85 78 -10 106 14S115 100 181 39V120H0Z"/>
+ <path fill="url(#${k}fold)" d="M0 120C63 97 80 12 121 48S158 80 182 62V121Z"/>
+ <path fill="url(#${k}fold)" d="M44 125Q76 74 99 78T180 25V120Z"/>
+ </g></g>
+ <path d="M18 96h144l16 7H2Z" fill="${dark?'#424755':'#ced5dd'}"/>
+ <path d="M30 96h120l7 3H23Z" fill="#424a53"/>
+ <path d="M2 103h176q-2 5-12 5H14q-10 0-12-5" fill="${dark?'#19202a':'url(#'+k+'rim)'}"/>
+ <path d="M74 103h32l-3 2H77Z" fill="#747e86"/></svg>`;
+}
+function el(tag,cls,text){
+ const node=document.createElement(tag);
+ node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ return node;
+}
+function symbol(name){
+ const node=el('i','');
+ node.innerHTML=icon(name);
+ return node;
+}
+const productName=p=>p.brand+' '+p.model;
+const timeNow=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const mobile=()=>matchMedia('(max-width:900px)').matches;
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timer=null, rows=new Map();
+function scrollEnd(){
+ const log=$('chat-log');
+ log.scrollTop=log.scrollHeight;
+}
+function bubble(who,text){
+ const item=el('div','bubble '+who,text);
+ const stamp=el('span','stamp',timeNow());
+ if(who==='customer')stamp.append(el('b','','✓✓'));
+ item.setAttribute('aria-label',who==='customer'?'You':'Sales advisor');
+ item.append(stamp);
+ $('chat-log').append(item);
+}
+const reasons={
+ 'above budget':'Over budget','equals the strict upper limit':'At strict limit',
+ 'out of stock':'Sold out','excluded brand':'Excluded brand',
+ 'not preferred brand':'Other brand','not verified new':'Refurbished'
+};
+function initRows(){
+ for(const p of CATALOGUE){
+  const row=el('div','row');
+  row.setAttribute('role','listitem');
+  const model=el('span','model');
+  model.innerHTML=laptop(p);
+  const label=el('span','',productName(p));
+  label.append(el('small','',p.condition+' · '+p.ram+' GB'));
+  model.append(label);
+  const result=el('span','result');
+  row.append(model,el('span','price',money(p.price)),el('span','stock',p.stock+' left'),result);
+
+  rows.set(p,{row,result});
+  $('decision-list').append(row);
+ }
+}
+function highlight(node){
+ node.classList.remove('changed');
+ void node.offsetWidth;
+ node.classList.add('changed');
+}
+function setValue(id,value){
+ const n=$(id);
+ if(n.textContent!==value){
+  if(n.textContent)highlight(n);
+  n.textContent=value;
+ }
+}
+function nearestPrice(){
+ if(state.budget===null)return null;
+ const filters={...state,budget:null,strict:false};
+ return CATALOGUE.filter(p=>!eligible(p,filters).length).sort((a,b)=>a.price-b.price)[0];
+}
+function noMatchReply(){
+ const p=nearestPrice();
+ if(!p)return 'No in-stock laptop fits those preferences. Would you consider another brand or condition?';
+ const gap=p.price-state.budget;
+ const why=gap>0?money(gap)+' over your budget':'exactly at your limit, and you asked for less';
+ return 'The cheapest option is the '+p.condition.toLowerCase()+' '+productName(p)+' at '+money(p.price)+'. That’s '+why+'. Would you consider that price?';
+}
+function nextAction(items){
+ if(!state.turn&&state.handler!=='staff')return 'The HP ProBook is sold out, so the advisor will leave it out of recommendations.';
+ if(state.handler==='staff')return 'Automatic replies are paused. Review the customer’s filters before returning the chat to the advisor.';
+ if(['unsupported','unknownBrand'].includes(state.lastIntent))return 'The question needs clarification. The previous filters are unchanged.';
+ if(state.lastIntent==='hold')return 'Keep the customer’s limit. Ask before changing any preferences.';
+ if(!items.length){
+  const closest=nearestPrice();
+  if(closest)return 'Confirm whether '+money(closest.price)+' is acceptable before offering the '+productName(closest)+'.';
+  const relax=[['condition',{newOnly:false}],['budget',{budget:null,strict:false}],['brand preference',{preferred:null}],['brand exclusion',{excluded:new Set()}]];
+  for(const [label,change] of relax){
+   const possible=CATALOGUE.filter(p=>!eligible(p,{...state,...change}).length);
+   if(possible.length)return 'No exact match. Ask whether the '+label+' is flexible before offering an alternative.';
+  }
+  return 'No exact match. Ask which requirements can change or hand the conversation to staff.';
+ }
+ if(items.length===1)return 'Confirm the '+productName(items[0])+' is suitable, then recheck stock before making an offer.';
+ if(items.length===2&&items[0].condition===items[1].condition)
+  return 'Both options are '+items[0].condition.toLowerCase()+'. Ask whether the customer prefers a brand or wants to save '+money(items[1].price-items[0].price)+'.';
+ return 'Confirm the customer’s preferred brand and condition before narrowing the options.';
+}
+function update(){
+ const items=matches(),paused=state.handler==='staff';
+ setValue('sum-budget',state.budget===null?'Any budget':budgetLabel());
+ setValue('sum-condition',state.newOnly?'New only':'Any condition');
+ const excluded=[...state.excluded].map(id=>CATALOGUE.find(p=>p.id===id).brand);
+ const filter=[state.preferred?CATALOGUE.find(p=>p.id===state.preferred).brand+' only':'',excluded.length?'No '+excluded.join(', '):''].filter(Boolean).join(' · ');
+ setValue('sum-brand',filter||'Any brand');
+ const hasCriteria=Boolean(state.budget!==null||state.preferred||state.excluded.size||state.newOnly);
+ setValue('inventory-title',hasCriteria?'Inventory matches':'Stock availability');
+ setValue('match-count',items.length+' of '+CATALOGUE.length+(hasCriteria?' match':' in stock'));
+ setValue('mini',items.length+'/'+CATALOGUE.length);
+ setValue('action-label',paused?'Staff handoff':'For sales staff');
+ setValue('sum-action',nextAction(items));
+ for(const [p,{row,result}] of rows){
+  const why=eligible(p), reason=why[0];
+  const badge=el('span','badge '+(!reason?(hasCriteria?'good':'available'):!p.stock?'empty':reason.includes('budget')||reason.includes('limit')?'warning':''));
+  badge.append(symbol(reason?'minus':'check'),el('span','',reason?reasons[reason]:hasCriteria?'Match':'In stock'));
+  if(result.textContent && result.textContent!==badge.textContent)highlight(row);
+  result.replaceChildren(badge);
+
+ }
+ $('takeover').querySelector('span').textContent=paused?'Resume AI':'Take over';
+ $('takeover').setAttribute('aria-pressed',String(paused));
+ $('handler-status').textContent=paused?'Staff handling · Simulated':'Sales advisor · Simulated';
+ $('customer-input').disabled=paused;
+ $('customer-input').placeholder=paused?'Staff is handling this chat':'Type your message…';
+ $('send').disabled=paused;
+ $('send-hint').textContent=paused?'Replies paused. Select Resume advisor to continue.':'Press Enter or tap Send · Use fictional details only';
+ $('customer-input').readOnly=false;
+ renderSuggestions(items);
+ renderGuide();
+}
+function renderSuggestions(items){
+ const host=$('suggestion-list');
+ host.replaceChildren();
+ const paused=state.handler==='staff';
+ $('hint').textContent=paused?'Automatic replies paused':'Try a reply';
+ const chips=[];
+ if(paused)chips.push(['Resume advisor',toggleTakeover]);
+ else if(!state.turn)chips.push(['Up to RM1,000'],['New only'],['Show me HP laptops']);
+ else{
+  const closest=!items.length&&nearestPrice();
+  if(closest&&state.lastIntent!=='hold')chips.push(['Up to '+money(closest.price)]);
+  if(items.length>2&&state.lastIntent!=='all')chips.push(['Show all '+items.length]);
+  if(items.length>1&&!state.excluded.has('dell')&&items.some(p=>p.id==='dell'))chips.push(['Exclude Dell']);
+  if(items.length>1&&state.lastIntent!=='compare')chips.push(['Compare options']);
+  if(items.length===1&&state.lastIntent!=='stock')chips.push(['Check stock']);
+  if(closest&&state.offer)chips.push(['Keep my limit']);
+  if(state.preferred)chips.push(['Any brand']);
+  if(!items.length&&state.budget!==null&&!state.newOnly&&!closest)chips.push(['Any budget']);
+  if(state.newOnly)chips.push(['Refurbished is okay']);
+  else if(items.length)chips.push(['New only']);
+  if(state.lastIntent==='hold')chips.push(['Why these results?']);
+  if(state.excluded.size)chips.push([[...state.excluded][0].toUpperCase()+' is fine now']);
+  if(!items.length&&state.budget!==null&&state.newOnly&&state.lastIntent!=='hold')chips.push(['Any budget']);
+  if(!['why','hold'].includes(state.lastIntent))chips.push(['Why these results?']);
+ }
+ const visible=chips.slice(0,3);
+ 
+ for(const [text,action] of visible){
+  const button=el('button','',text);
+  button.onclick=action||(()=>{showDesk(false);send(text)});
+  host.append(button);
+ }
+}
+function answerChat(text){
+ state.turn++;
+ const yes=/^(?:yes|yes please|sure|ok(?:ay)?)[.!]?$/i.test(text);
+ const more=yes&&state.offer;
+ const all=/^(?:show (?:me )?(?:all|more|the rest|the third)(?: (?:\d+|options|matches|laptops|one|option))?|what about the third(?: one)?|third(?: option)?|more|all)[?!.]?$/i.test(text);
+ const hold=/^(?:keep my limit|no|no thanks|no thank you)[.!]?$/i.test(text)&&state.offer;
+ const result=yes&&state.stockPrompt?{understood:true,intent:'stock'}:hold?{understood:true,intent:'hold'}:all?{understood:true,intent:'all'}:parse(more?'Up to '+money(state.offer):/^\d{3,5}$/.test(text)?'RM'+text:text);
+ state.offer=null;state.stockPrompt=false;
+ state.lastIntent=result.understood?result.intent:'unsupported';
+ const items=matches();
+ if(!result.understood)bubble('ai','I can’t interpret that in this demo. Try “Up to RM1,000”, “Exclude Dell” or “New only”.');
+ else if(result.intent==='unknownBrand')bubble('ai','I can only check Dell, HP, Lenovo and Acer in this sample. Your filters are unchanged.');
+ else if(result.intent==='why'){
+  const why=CATALOGUE.filter(p=>eligible(p).length);
+  bubble('ai',why.map(p=>productName(p)+' — '+eligible(p).map(r=>reasons[r]).join(', ')).join('\n'));
+ }else if(result.intent==='greeting')bubble('ai','Hi! What’s your budget for a laptop?');
+ else if(hold)bubble('ai','I’ll keep your limit. Nothing fits right now. You can try a different budget or change your preferences.');
+ else if(!items.length){
+  state.offer=nearestPrice()?.price;
+  bubble('ai',noMatchReply());
+ }
+ else if(result.intent==='all'){
+  state.stockPrompt=true;
+  bubble('ai',(items.length===1?'One match':items.length+' matches')+' in stock\n\n'+items.map(p=>productName(p)+' — '+money(p.price)+' · '+p.ram+' GB · '+p.condition).join('\n')+'\n\nWould you like to check stock?');
+ }
+ else if(/\bcheaper\b/i.test(text)&&items.length===1)bubble('ai',productName(items[0])+' at '+money(items[0].price)+' is the only match. Would you like to change a preference?');
+ else if(result.intent==='stock')bubble('ai',items.map(p=>productName(p)+' · '+p.stock+' in stock').join('\n'));
+ else if(result.intent==='compare'&&items.length>1){
+  if(items.length>2)bubble('ai','Compared with the '+productName(items[0])+ ' at '+money(items[0].price)+' ('+items[0].ram+' GB RAM)\n\n'+items.slice(1).map(p=>productName(p)+' · '+money(p.price-items[0].price)+' more · '+p.ram+' GB RAM · '+p.condition).join('\n'));
+  else {const [a,b]=items;
+  bubble('ai',productName(a)+' is '+money(b.price-a.price)+' cheaper than the '+productName(b)+'. '+(a.ram===b.ram&&a.storage===b.storage?'Both have '+a.ram+' GB RAM and '+a.storage+'.':productName(b)+' has '+b.ram+' GB RAM and '+b.storage+'.'));
+  }
+ }else{
+  const intro=items.length===1?'One laptop fits your request.':items.length===2?'I found two options that fit.':'I found '+items.length+' matches. Here are the two lowest prices.';
+  const list=items.slice(0,2).map(p=>productName(p)+' — '+money(p.price)+'\n'+p.ram+' GB RAM · '+p.storage+' · '+p.condition);
+  state.stockPrompt=items.length===1&&mode==='free';
+  const follow=items.length>2?'Select “Show all '+items.length+'” to see the full list.':mode==='guide'&&step===2?'Is a refurbished laptop okay?' : mode==='guide'&&step===4?'Would you like to speak to our team?' : items.length===1?'Would you like me to check stock?':'Do you have a preferred brand?';
+  bubble('ai',[intro,...list,follow].join('\n\n'));
+ }
+ if(state.turn>1&&result.understood&&!['unknownBrand','greeting'].includes(result.intent))window.portfolioEvent?.('advisor-followup');
+ update();
+ scrollEnd();
+}
+function send(text,guided=false){
+ if(!guided&&mode!=='free')return;
+ text=text.trim().slice(0,250);
+ if(!text||timer!==null||state.handler==='staff')return;
+ window.portfolioEvent?.('advisor-start');
+ bubble('customer',text);
+ $('customer-input').value='';
+ if(!guided&&/^(?:can i |could i |let me |i want to )?(?:speak|talk|chat) (?:to|with) (?:a |an |your )?(?:person|human|member of staff|salesperson|agent|staff|team)[?.!]?$/i.test(text)){
+  toggleTakeover();return;
+ }
+ const typing=el('div','bubble typing');
+ typing.setAttribute('aria-label','Preparing reply');
+ typing.append(el('b',''),el('b',''),el('b',''));
+ $('chat-log').append(typing);
+ scrollEnd();
+ $('send').disabled=true;
+ if(!guided)$('send-hint').textContent='Advisor is replying…';
+ $('customer-input').readOnly=true;
+ $('suggestion-list').querySelectorAll('button').forEach(b=>b.disabled=true);
+ $('advance').disabled=true;
+ $('explore').disabled=true;
+ timer=setTimeout(()=>{
+  timer=null;typing.remove();
+  if(guided)step++;
+  answerChat(text);
+  if(guided)revealAction();
+ },reduced()?0:380);
+}
+function cancelPending(){
+ clearTimeout(timer);timer=null;
+ document.querySelector('.typing')?.remove();
+}
+let mode='intro', step=0;
+const journey=[
+ ['Find a laptop within budget','Send a sample enquiry and watch the sales desk check stock.','Ask about laptops','Hi, do you have any laptops up to RM1,000?'],
+ ['Two laptops fit your budget','Send the reply below the chat to rule out Dell. Your RM1,000 limit stays in place.','Exclude Dell','Anything besides Dell?'],
+ ['Only the HP remains','It’s refurbished. Ask for a new laptop and see whether anything still fits.','Ask for new only','I only want new laptops.'],
+ ['No laptop fits all three requirements','Raise your budget to RM1,800. The brand and condition filters should stay in place.','Raise budget to RM1,800','Increase my budget to RM1,800.'],
+ ['The new Acer fits at RM1,700','Ask for a person. The automated replies will pause and the staff view will keep your preferences.','Ask for staff','Can I speak to a member of staff?']
+];
+function renderGuide(){
+ const free=mode==='free',done=mode==='done',intro=mode==='intro';
+ const [title,desc,action]=intro?['You’re shopping for a laptop.','Start in the phone and watch the shortlist change as you adjust your budget and preferences.','Start demo']:
+ free?['Try your own enquiry','Type a message in the phone and press Enter or tap Send. This demo understands budgets, brands, condition and stock.','Start guided demo']:
+ done?['Staff took over. The advisor paused.','You narrowed two matches to one, found a price conflict and kept your preferences through handoff. I designed the eligibility rules and tested those changes. — Luke Rayan','Try your own conversation']:
+ journey[step];
+ $('progress').textContent=intro?'Customer demo · Simulated chat':done?'5 of 5 complete':free?'Free exploration':'Step '+(step+1)+' of 5 · You’re the customer';
+ $('prompt').textContent=title;
+ $('explain').textContent=desc;
+ const guided=mode==='guide', panel=$('reply-panel'), button=$('advance');
+ panel.hidden=!guided;
+ $('welcome').hidden=!intro;
+ $('coach').classList.toggle('welcoming',intro);
+ $('workspace').classList.toggle('welcoming',intro);
+ $('chat-log').hidden=intro;
+ $('view-switch').hidden=intro;
+ $('first-message').textContent=journey[0][3];
+ button.setAttribute('aria-describedby',intro?'first-message launch-note':'explain');
+ const alt=intro?$('launch-alt'):$('explore-slot');
+ if($('explore').parentNode!==alt)alt.append($('explore'));
+ const slot=intro?$('launch-action'):guided?panel:$('start-slot');
+ if(button.parentNode!==slot)slot.append(button);
+ $('turn-label').textContent=guided?(timer!==null?'Waiting for the advisor…':'Your turn · Step '+(step+1)+' of 5'):'';
+ button.textContent=guided?(timer!==null?'Sending…':'Send “'+journey[step][3]+'”'):action;
+ $('advance').disabled=timer!==null;
+ $('explore').disabled=timer!==null;
+ $('explore').hidden=done||free;
+ $('reset-chat').hidden=intro;
+ $('more-projects').hidden=!done;
+ $('shortcuts').hidden=!free;
+ $('track').hidden=mode!=='guide'&&!done;
+ $('track').replaceChildren(...journey.map((_,i)=>el('span',i<step?'filled':'')));
+ $('takeover').hidden=!free;
+ $('chat-form').hidden=!free;
+ $('workspace').classList.toggle('scripted',!free);
+ $('workspace').classList.toggle('ended',done);
+ $('customer-input').disabled=!free||state.handler==='staff';
+}
+function begin(next){
+ cancelPending();
+ state=fresh();step=0;mode=next;
+ $('customer-input').value='';
+ $('chat-log').replaceChildren(el('div','day','Today · Demo'));
+ showDesk(false);
+ if(next==='guide'){advance();return}
+ if(next==='free')bubble('ai','Hi! I can help you find a laptop. What’s your budget?');
+ update();
+ if(next==='free'){
+  $('customer-input').focus({preventScroll:true});
+  $('chat-form').scrollIntoView?.({block:'nearest'});
+  window.portfolioEvent?.('advisor-start');
+ }
+}
+function revealAction(){
+ const button=$('advance');
+ if(document.activeElement && ![document.body,button,$('show-chat')].includes(document.activeElement))return;
+ button.focus({preventScroll:true});
+ (mode==='guide'?$('reply-panel'):button).scrollIntoView?.({block:'nearest',behavior:reduced()?'instant':'smooth'});
+}
+function advance(){
+ if(timer!==null)return;
+ if(mode==='done'){begin('free');return}
+ if(mode!=='guide'){begin('guide');return}
+ showDesk(false);
+ const message=journey[step][3];
+ if(step===4){
+  bubble('customer',message);
+  step++;mode='done';toggleTakeover();revealAction();
+  window.portfolioEvent?.('advisor-complete');
+  return;
+ }
+ send(message,true);
+ renderGuide();
+}
+function toggleTakeover(){
+ cancelPending();
+ state.handler=state.handler==='staff'?'advisor':'staff';
+ $('chat-log').append(el('div','system',state.handler==='staff'?'Staff took over. Automatic replies paused.':'Advisor resumed. Your filters are unchanged.'));
+ update();scrollEnd();
+}
+function showDesk(on){
+ $('workspace').classList.toggle('business',on);
+ $('show-chat').setAttribute('aria-pressed',String(!on));
+ $('show-desk').setAttribute('aria-pressed',String(on));
+ $('show-chat').textContent=on&&mode==='guide'?'Back to reply':'Customer chat';
+ if(!on)scrollEnd();
+}
+function dialog(label,title,paragraphs){
+ const head=el('h2','',title);head.id='title';
+ const body=$('detail-body');
+ body.replaceChildren(el('div','label',label),head,...paragraphs.map(p=>el('p','',p)));
+ $('detail').showModal();
+ return body;
+}
+function showHelp(){
+ const body=dialog('Interactive demo','You’re the customer',[
+  'Start the guided demo. Choose the highlighted reply at the bottom of the phone to send each fictional customer message. On mobile, open Sales desk to see why the results changed.',
+  'Try “New only” or enter your own budget. The sales desk automatically shows which laptops qualify and why others are excluded.',
+  'Take over pauses automated replies so staff can review the request. Reset returns to the beginning.',
+  'Browser simulation with limited text rules and fictional stock. No live AI, WhatsApp or staff connection. Use fictional information only.'
+ ]);
+ const link=el('a','','View project overview →');link.href='https://lukerayan-wq.github.io/ai-sales-advisor-public/';body.append(link);
+}
+function initAdvisor(){
+ document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
+ $('clock').textContent=timeNow();
+ initRows();
+ $('reset-chat').onclick=()=>{begin('intro');$('advance').focus()};
+ $('advance').onclick=advance;
+ $('explore').onclick=()=>begin('free');
+ const input=$('customer-input');
+ function sendDraft(){
+  if(mode!=='free'||timer!==null||state.handler==='staff')return;
+  if(!input.value.trim()){
+   $('send-hint').textContent='Enter a message first. Try “Up to RM1,000”.';
+   input.focus();
+   return;
+  }
+  send(input.value);
+ }
+ $('send').onclick=sendDraft;
+ input.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){
+   e.preventDefault();
+   if(!e.repeat)sendDraft();
+  }
+ };
+ $('takeover').onclick=toggleTakeover;
+ matchMedia('(max-width:900px)').addEventListener('change',()=>{showDesk(false);renderSuggestions(matches())});
+ $('show-chat').onclick=()=>{showDesk(false);if(mode==='guide')revealAction()};
+ $('show-desk').onclick=()=>showDesk(true);
+ $('about').onclick=$('help').onclick=showHelp;
+ $('close').onclick=()=>$('detail').close();
+ $('credit').onclick=()=>{
+  const body=dialog('Applied AI portfolio','Luke Rayan',[
+   'I defined the product selection rules, guided AI-assisted development and tested how changing customer preferences affect the recommendations.',
+   'Try “Below RM1,000” and then “Up to RM1,000”. A laptop priced at exactly RM1,000 should qualify only in the second case.'
+  ]);
+  const link=el('a','','View case study →');link.href='https://lukerayan-wq.github.io/advisor.html';body.append(link);
+ };
+ begin('intro');
+}
+if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',initAdvisor);
+
+</script>
+</head>
+<body>
+<a class="skip" href="#advance">Skip to demo controls</a>
+<header><div class="wrap nav">
+ <div class="identity"><span class="logo" data-icon="logo"></span><h1>AI Sales Advisor</h1><span class="tag">Interactive demo</span></div>
+ <nav><button id="help" aria-label="How it works"><i data-icon="help"></i>How it works</button><a href="https://lukerayan-wq.github.io/"><i data-icon="back"></i>Portfolio</a></nav>
+</div></header>
+<main class="wrap">
+ <section class="coach" id="coach" aria-label="Customer walkthrough">
+  <div class="story" aria-live="polite">
+   <div id="progress" class="kicker"></div>
+   <h2 id="prompt"></h2>
+   <p id="explain"></p>
+   <div id="track" aria-hidden="true" hidden></div>
+  </div>
+  <div class="controls">
+   <span id="start-slot"><button id="advance"></button></span>
+   <span id="explore-slot"><button id="explore">Explore on your own</button></span>
+   <button id="reset-chat" aria-label="Restart the demo" title="Restart demo"><i data-icon="reset"></i>Reset</button>
+   <a id="more-projects" href="https://lukerayan-wq.github.io/" hidden>Explore other projects →</a>
+  </div>
+ </section>
+
+ <div class="mobile-switch" id="view-switch"><button id="show-chat" aria-pressed="true">Customer chat</button><button id="show-desk" aria-pressed="false">Sales desk <b id="mini"></b></button></div>
+ <div id="workspace">
+  <section class="phone" aria-label="Customer chat">
+   <div class="screen">
+    <div class="status" aria-hidden="true"><span id="clock">9:41</span><b></b><i data-icon="signal"></i></div>
+    <div class="contact">
+     <div class="avatar" data-icon="bag"></div>
+     <div><strong>Byte &amp; Co.</strong><small id="handler-status">Sales advisor · Simulated</small></div>
+     <button id="about" aria-label="About this simulated conversation" data-icon="info"></button>
+    </div>
+    <div id="welcome" hidden>
+     <div class="intro-message">Hi! I can help you find a laptop. What’s your budget?</div>
+     <div class="launch-card">
+      <div class="launch-kicker">Your first message</div>
+      <p id="first-message"></p>
+      <div id="launch-action"></div>
+      <small id="launch-note">5 steps · About a minute · No typing</small>
+     </div>
+     <div id="launch-alt"></div>
+    </div>
+    <div class="thread" id="chat-log" role="log" tabindex="0" aria-label="Messages" aria-live="polite"></div>
+    <div id="reply-panel" hidden>
+     <div id="turn-label" aria-live="polite"></div>
+    </div>
+    <div class="composer">
+ <div id="shortcuts" hidden><div class="hint" id="hint">Try a reply</div><div id="suggestion-list"></div></div>
+     <div id="chat-form" role="group" aria-label="Send a fictional message"><div id="send-hint" role="status"></div><input id="customer-input" aria-label="Fictional customer message" placeholder="Type your message…" maxlength="250" autocomplete="off" enterkeyhint="send" aria-describedby="send-hint"><button id="send" type="button">Send</button></div>
+     <div class="homebar"></div>
+    </div>
+   </div>
+  </section>
+  <section class="desk" aria-label="Sales desk · simulation">
+   <div class="desk-head">
+    <div><div class="kicker"><span></span>Sales desk · simulation</div><h2>What the advisor checks</h2><p class="desk-note">Your messages update the requirements and stock results automatically.</p></div>
+    <button id="takeover"><i data-icon="user"></i><span>Take over</span></button>
+   </div>
+   <div class="preferences" aria-live="polite">
+    <div><small><i data-icon="wallet"></i>Budget</small><strong id="sum-budget"></strong></div>
+    <div><small><i data-icon="star"></i>Condition</small><strong id="sum-condition"></strong></div>
+    <div><small><i data-icon="tag"></i>Brand preference</small><strong id="sum-brand"></strong></div>
+   </div>
+   <div class="catalogue">
+    <div class="caption"><h3 id="inventory-title">Stock availability</h3><span id="match-count" role="status"></span></div>
+    <div class="columns" aria-hidden="true"><span>Laptop</span><span>Price</span><span>Stock</span><span>Status</span></div>
+    <div id="decision-list" role="list" aria-labelledby="inventory-title"></div>
+   </div>
+   <div class="insight"><i data-icon="spark"></i><div><div class="label" id="action-label">Suggested next step</div><p id="sum-action" aria-live="polite"></p></div></div>
+  </section>
+ </div>
+ <footer><span><i data-icon="info"></i>Browser simulation · Fictional stock · No live AI or WhatsApp</span><button id="credit">Designed by Luke Rayan <i data-icon="arrow"></i></button></footer>
+</main>
+<dialog id="detail" aria-labelledby="title"><button id="close" aria-label="Close" data-icon="close"></button><div id="detail-body"></div></dialog>
+</body>
+</html>
