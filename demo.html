@@ -337,6 +337,30 @@ dialog .label,dialog a{color:#00685c}
 #takeover{flex:none}
 @media(max-width:650px){.desk-head{flex-wrap:wrap;gap:6px}.desk-note{font-size:12px}}
 
+
+/* Scale the two-column demo with the available width and height. */
+@media (min-width: 1280px) {
+ .wrap {width:min(1250px,92%)}
+ #workspace {grid-template-columns: minmax(382px,34%) minmax(0,1fr);gap:4%}
+}
+@media (min-width: 1440px) and (min-height: 940px) {
+ .wrap {zoom:1.1}
+}
+@media (min-width: 1600px) and (min-height: 1050px) {
+ .wrap {zoom:1.2}
+}
+@media (min-width: 1800px) and (min-height: 1160px) {
+ .wrap {zoom:1.32}
+}
+@media (min-width: 2000px) and (min-height: 1280px) {
+ .wrap {zoom:1.46}
+}
+@media (min-width: 2250px) and (min-height: 1410px) {
+ .wrap {zoom:1.6}
+}
+@media (min-width: 1440px) and (min-height: 940px) {
+ #workspace:not(.scripted) .phone {height:675px}
+}
 </style>
 
 <script>
@@ -913,7 +937,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',in
     <div class="status" aria-hidden="true"><span id="clock">9:41</span><b></b><i data-icon="signal"></i></div>
     <div class="contact">
      <div class="avatar" data-icon="bag"></div>
-     <div><strong>Byte &amp; Co.</strong><small id="handler-status">Sales advisor · Simulated</small></div>
+     <div><strong>Customer chat</strong><small id="handler-status">Sales advisor · Simulated</small></div>
      <button id="about" aria-label="About this simulated conversation" data-icon="info"></button>
     </div>
     <div id="welcome" hidden>
