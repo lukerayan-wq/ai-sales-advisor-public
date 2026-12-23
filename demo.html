@@ -176,7 +176,7 @@ h2{font-size:24px;letter-spacing:-1px}#takeover{font-size:12px;padding:0 10px}
 .insight{padding:14px;gap:10px}.insight p{font-size:14px}.insight>i{display:none}footer span{font-size:11px}
 }
 @media(max-width:380px){.segments button{padding:0 7px;font-size:12px}.model .art{width:32px}.product{width:100%}.thread{padding:8px}#reset-chat i{display:none}#takeover i{display:none}.desk-head h2{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*:not(:where(.rush.once .motion)),*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){#suggestion-list button{min-height:40px}.contact button{min-height:40px}}
 @media(max-width:650px){.screen{font-size:14px}.thread{padding-block:10px}.product{min-height:67px;padding:6px}.day{display:none}.contact{padding-block:6px}.hint{margin-bottom:4px}}
 @media(max-width:360px){.product .art{width:23%}.product{gap:6px}.composer{padding-inline:7px}#suggestion-list button{padding-inline:8px}.preferences small{font-size:11px}}
@@ -361,6 +361,38 @@ dialog .label,dialog a{color:#00685c}
 @media (min-width: 1440px) and (min-height: 940px) {
  #workspace:not(.scripted) .phone {height:675px}
 }
+.identity{cursor:pointer}
+body[data-screen=entry]{background:#052b30}
+.stageA{display:grid;grid-template-columns:51% 49%;max-width:1500px;margin:auto;min-height:clamp(600px,82vh,890px);color:white;background:radial-gradient(ellipse at 30% 75%,#084948,transparent 64%)}
+.pitchA{padding:7% 4% 7% 10%;align-self:center;z-index:1}
+.labelA{font-size:13px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:#007264}
+.pitchA .labelA,.pitchA em{color:#8cf6cf}
+.pitchA h2,.innerA h2{font-size:clamp(44px,5.1vw,78px);font-weight:780;line-height:1.03;letter-spacing:-.055em;margin:24px 0}
+.pitchA em,.innerA em{font-style:normal}
+.pitchA p,.innerA>p{font-size:clamp(16px,1.33vw,20px);line-height:1.55;max-width:50ch}
+.pitchA p,.pitchA small,.footA{color:#cae2de}
+.actionsA{display:flex;align-items:center;gap:24px;margin:28px 0 12px;flex-wrap:wrap}
+.actionsA button{font-size:16px;min-height:44px}
+.actionsA button:hover, .gridA button:hover{transform:translateY(-3px);text-decoration:underline}
+.actionsA .primaryA{background:#92f8cb;color:#053733;border-radius:13px;padding:17px 28px;font-weight:800;font-size:18px;gap:22px;justify-content:center;box-shadow:0 6px 24px #001b2230}
+.footA{text-align:center;padding:20px;font-size:13px}
+.innerA{width:min(94%,950px);margin:4vh auto;padding-bottom:32px;color:#122b3b}
+.innerA h2{font-size:clamp(32px,4vw,54px)}
+.innerA em,.gridA span,.innerA button{color:#00695b}
+.gridA,.factsA{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:24px 0}
+.gridA button,.sheetA{background:white;border:1px solid #cfdfdf;border-radius:22px;padding:clamp(18px,3vw,32px);box-shadow:var(--shadow);text-align:left;color:#415964}
+.gridA button{display:flex;align-items:start;flex-direction:column;gap:12px;font-weight:450}
+.gridA strong,.factsA strong{display:block;font-size:20px;color:#123440}
+.gridA span{margin-top:auto;font-weight:700}
+.sheetA blockquote{margin:12px 0;font-size:21px;color:#123440;font-weight:650}
+.factsA{grid-template-columns:repeat(3,1fr);border-block:1px solid #dde8e6;padding:16px 0}
+.factsA strong{font-size:16px}
+.sheetA details{margin-top:20px}.sheetA summary{cursor:pointer;font-weight:700}.sheetA details p{white-space:pre-line;margin:16px 0}
+.innerA .primaryA{background:#006b5e;color:white}
+@media(max-width:750px){.stageA,.gridA{grid-template-columns:1fr}.pitchA{padding:28px 6% 18px}.pitchA h2{font-size:clamp(35px,11vw,60px);margin:16px 0}.photoA{height:clamp(300px,85vw,460px);background-position:center 38%}.photoA div{padding:9px 12px}.actionsA{gap:10px;margin-top:16px}.actionsA button,.actionsA .primaryA{font-size:14px}.actionsA .primaryA{padding:14px 16px;gap:8px}.factsA{grid-template-columns:1fr 1fr}.nav nav{gap:9px}.nav nav i,.nav .tag{display:none}.nav h1{font-size:15px}body[data-screen=work] nav a{display:none}}
+@media(max-width:370px){.nav .logo{display:none}.factsA{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.photoA div,.sheetA{animation:arriveA .5s both}.photoA div:nth-child(2){animation-delay:.25s}.photoA div:last-child{animation-delay:.5s}@keyframes arriveA{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:750px){.nav #help{font-size:12px}.photoA div:first-child{top:4%;left:3%}.photoA div:nth-child(2){top:59%}}
 </style>
 
 <script>
@@ -635,7 +667,7 @@ function update(){
   result.replaceChildren(badge);
 
  }
- $('takeover').querySelector('span').textContent=paused?'Resume AI':'Take over';
+ $('takeover').querySelector('span').textContent=paused?'Resume advisor':'Take over';
  $('takeover').setAttribute('aria-pressed',String(paused));
  $('handler-status').textContent=paused?'Staff handling · Simulated':'Sales advisor · Simulated';
  $('customer-input').disabled=paused;
@@ -689,7 +721,8 @@ function answerChat(text){
  state.offer=null;state.stockPrompt=false;
  state.lastIntent=result.understood?result.intent:'unsupported';
  const items=matches();
- if(!result.understood)bubble('ai','I can’t interpret that in this demo. Try “Up to RM1,000”, “Exclude Dell” or “New only”.');
+ if(/probook/i.test(text)&&/stock|available/i.test(text))bubble('ai','The HP ProBook 440 is sold out.'+(items.some(p=>p.id==='hp')?' We have a refurbished HP EliteBook 840 for RM1,000. Would that fit your budget?':''));
+ else if(!result.understood)bubble('ai','I can’t interpret that in this demo. Try “Up to RM1,000”, “Exclude Dell” or “New only”.');
  else if(result.intent==='unknownBrand')bubble('ai','I can only check Dell, HP, Lenovo and Acer in this sample. Your filters are unchanged.');
  else if(result.intent==='why'){
   const why=CATALOGUE.filter(p=>eligible(p).length);
@@ -715,7 +748,7 @@ function answerChat(text){
   const intro=items.length===1?'One laptop fits your request.':items.length===2?'I found two options that fit.':'I found '+items.length+' matches. Here are the two lowest prices.';
   const list=items.slice(0,2).map(p=>productName(p)+' — '+money(p.price)+'\n'+p.ram+' GB RAM · '+p.storage+' · '+p.condition);
   state.stockPrompt=items.length===1&&mode==='free';
-  const follow=items.length>2?'Select “Show all '+items.length+'” to see the full list.':mode==='guide'&&step===2?'Is a refurbished laptop okay?' : mode==='guide'&&step===4?'Would you like to speak to our team?' : items.length===1?'Would you like me to check stock?':'Do you have a preferred brand?';
+  const follow=items.length>2?'Select “Show all '+items.length+'” to see the full list.':mode==='guide'&&journey===initialA&&step===2?'Is a refurbished laptop okay?' : mode==='guide'&&step===4?'Would you like me to check stock?' : items.length===1?'Would you like me to check stock?':'Do you have a preferred brand?';
   bubble('ai',[intro,...list,follow].join('\n\n'));
  }
  if(state.turn>1&&result.understood&&!['unknownBrand','greeting'].includes(result.intent))window.portfolioEvent?.('advisor-followup');
@@ -755,20 +788,66 @@ function cancelPending(){
  document.querySelector('.typing')?.remove();
 }
 let mode='intro', step=0;
-const journey=[
+const initialA=[
  ['Find a laptop within budget','Send a sample enquiry and watch the sales desk check stock.','Ask about laptops','Hi, do you have any laptops up to RM1,000?'],
  ['Two laptops fit your budget','Send the reply below the chat to rule out Dell. Your RM1,000 limit stays in place.','Exclude Dell','Anything besides Dell?'],
  ['Only the HP remains','It’s refurbished. Ask for a new laptop and see whether anything still fits.','Ask for new only','I only want new laptops.'],
  ['No laptop fits all three requirements','Raise your budget to RM1,800. The brand and condition filters should stay in place.','Raise budget to RM1,800','Increase my budget to RM1,800.'],
- ['The new Acer fits at RM1,700','Ask for a person. The automated replies will pause and the staff view will keep your preferences.','Ask for staff','Can I speak to a member of staff?']
+
+ ['The new Acer fits at RM1,700','You like the Acer. Check whether it’s available.','Check stock','I’d like to buy the Acer. Is it in stock?'],
+ ['Two Acer laptops are in stock','Ask a salesperson to confirm collection. You’ll see the summary they receive.','Ask for staff','Can I speak to someone about collecting it today?']
 ];
+const routesA=[initialA,[
+ ['Set a strict limit','Check what costs less than RM1,000.','','Any laptops below RM1,000?'],
+ ['Only the Dell costs less than RM1,000','Include laptops priced at exactly RM1,000.','','Up to RM1,000 is fine.'],
+ ['The HP now qualifies too','Check how many HP laptops are available.','','I prefer HP. Is it in stock?'],
+ ['Five HP EliteBooks are available','Ask the team to check the warranty before you decide.','','Can someone confirm the warranty on the EliteBook?']
+],[
+ ['Ask about the HP ProBook','See how the advisor handles unavailable stock.','','Do you have the HP ProBook 440 in stock?'],
+ ['The ProBook is sold out','Check the alternative against your budget.','','Show me HP laptops up to RM1,000.'],
+ ['The EliteBook fits your budget','Ask a salesperson about delivery.','','I’d like the EliteBook. Can someone confirm delivery?']
+]];
+let journey=initialA;
+function screenA(id){
+ cancelPending();
+ document.body.dataset.screen=id;
+ for(const k of ['entry','choicesA','handoverA','work'])$(k).hidden=k!==id;
+ $('returnA').hidden=id!=='work';
+ const target=id==='entry'?$('playA'):id==='work'?$('prompt'):$(id).querySelector('h2');
+ document.querySelector('.skip').href='#'+(target.id||'choicesA');
+ target.tabIndex=-1;
+ if(id==='entry')target.tabIndex=0;
+ target.focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+function launchA(n){
+ journey=routesA[n]||initialA;
+ screenA('work');begin(n===3?'free':'guide');
+}
+function finishA(){
+ const n=routesA.indexOf(journey),p=matches()[0], box=$('handoverA');
+ const task=['Check that a unit can be set aside for collection today. Confirm a pickup time before promising it.','Check the warranty terms for this refurbished laptop and explain what’s covered.','Check the delivery area, fee and earliest delivery date before confirming the order.'][n];
+ box.innerHTML=`<div class="labelA">Demo complete · Automated replies paused</div>
+ <h2>The questions are answered.<br><em>The conversation is yours.</em></h2>
+ <div class="sheetA"><div class="labelA">Sales handover · Customer request</div>
+ <blockquote>“${journey.at(-1)[3]}”</blockquote>
+ <div class="factsA"><div>Selected laptop<strong>${productName(p)}</strong></div><div>Price<strong>${money(p.price)}</strong></div><div>Fictional stock<strong>${p.stock} available</strong></div><div>Budget<strong>${$('sum-budget').textContent}</strong></div><div>Condition<strong>${p.condition}</strong></div><div>Brand preference<strong>${$('sum-brand').textContent}</strong></div></div>
+ <p style="margin-bottom:14px"><strong>Why staff should step in</strong><br>${["The customer wants to buy the Acer and collect it today.","The customer needs warranty details before deciding.","The customer chose the alternative and wants delivery details."][n]}</p><strong>Next step for the salesperson</strong><p>${task}</p>
+ <div style="margin-top:18px;padding:16px;background:#eaf8f4;border-radius:14px"><strong>Local AI without per-token API fees</strong><p>The prototype runs Qwen locally through Ollama. Staff can serve walk-in customers while AI answers routine WhatsApp questions. Hardware, electricity, maintenance and messaging costs may still apply.</p></div>
+ <details><summary>Read the conversation</summary></details></div>
+ <div class="actionsA"><button class="primaryA" id="againA">Try your own enquiry →</button><button id="otherA">Explore scenarios</button><a href="https://lukerayan-wq.github.io/">Portfolio ↗</a></div>
+ <small>Simulated handover · No messages sent or stock reserved</small>`;
+ for(const b of document.querySelectorAll('#chat-log .bubble'))box.querySelector('details').append(el('p','',(b.classList.contains('customer')?'Customer':'Advisor')+' — '+b.firstChild.textContent));
+ $('againA').onclick=()=>launchA(3);$('otherA').onclick=()=>screenA('choicesA');
+ screenA('handoverA');
+}
 function renderGuide(){
  const free=mode==='free',done=mode==='done',intro=mode==='intro';
  const [title,desc,action]=intro?['You’re shopping for a laptop.','Start in the phone and watch the shortlist change as you adjust your budget and preferences.','Start demo']:
  free?['Try your own enquiry','Type a message in the phone and press Enter or tap Send. This demo understands budgets, brands, condition and stock.','Start guided demo']:
  done?['Staff took over. The advisor paused.','You narrowed two matches to one, found a price conflict and kept your preferences through handoff. I designed the eligibility rules and tested those changes. — Luke Rayan','Try your own conversation']:
  journey[step];
- $('progress').textContent=intro?'Customer demo · Simulated chat':done?'5 of 5 complete':free?'Free exploration':'Step '+(step+1)+' of 5 · You’re the customer';
+ $('progress').textContent=intro?'Customer demo · Simulated chat':done?'5 of 5 complete':free?'Free exploration':'Step '+(step+1)+' of '+journey.length+' · You’re the customer';
  $('prompt').textContent=title;
  $('explain').textContent=desc;
  const guided=mode==='guide', panel=$('reply-panel'), button=$('advance');
@@ -784,7 +863,7 @@ function renderGuide(){
  if($('explore').parentNode!==alt)alt.append($('explore'));
  const slot=intro?$('launch-action'):guided?panel:$('start-slot');
  if(button.parentNode!==slot)slot.append(button);
- $('turn-label').textContent=guided?(timer!==null?'Waiting for the advisor…':'Your turn · Step '+(step+1)+' of 5'):'';
+ $('turn-label').textContent=guided?(timer!==null?'Waiting for the advisor…':'Your turn · Step '+(step+1)+' of '+journey.length):'';
  button.textContent=guided?(timer!==null?'Sending…':'Send “'+journey[step][3]+'”'):action;
  $('advance').disabled=timer!==null;
  $('explore').disabled=timer!==null;
@@ -817,19 +896,19 @@ function begin(next){
 }
 function revealAction(){
  const button=$('advance');
- if(document.activeElement && ![document.body,button,$('show-chat')].includes(document.activeElement))return;
+ if(document.activeElement && ![document.body,$('prompt'),button,$('show-chat')].includes(document.activeElement))return;
  button.focus({preventScroll:true});
  (mode==='guide'?$('reply-panel'):button).scrollIntoView?.({block:'nearest',behavior:reduced()?'instant':'smooth'});
 }
 function advance(){
  if(timer!==null)return;
  if(mode==='done'){begin('free');return}
- if(mode!=='guide'){begin('guide');return}
+ if(mode!=='guide'){launchA(0);return}
  showDesk(false);
  const message=journey[step][3];
- if(step===4){
+ if(step===journey.length-1){
   bubble('customer',message);
-  step++;mode='done';toggleTakeover();revealAction();
+  step++;mode='done';toggleTakeover();finishA();
   window.portfolioEvent?.('advisor-complete');
   return;
  }
@@ -857,19 +936,19 @@ function dialog(label,title,paragraphs){
  return body;
 }
 function showHelp(){
- const body=dialog('Interactive demo','You’re the customer',[
-  'Start the guided demo. Choose the highlighted reply at the bottom of the phone to send each fictional customer message. On mobile, open Sales desk to see why the results changed.',
-  'Try “New only” or enter your own budget. The sales desk automatically shows which laptops qualify and why others are excluded.',
-  'Take over pauses automated replies so staff can review the request. Reset returns to the beginning.',
-  'Browser simulation with limited text rules and fictional stock. No live AI, WhatsApp or staff connection. Use fictional information only.'
+ const body=dialog('Behind AI Sales Advisor','When should a person step in?',[
+ 'Play the customer. Tap the reply below the chat. On mobile, open Sales desk to see which laptops qualify.',
+ 'I mapped repetitive sales questions, defined how stock and preferences narrow the shortlist, and tested what happens when a buyer changes their mind or requests a person.',
+ 'The prototype runs Qwen locally through Ollama. Local inference avoids per-token API charges. Hardware, power, maintenance and integrations can still cost money.',
+ 'This browser demo uses fixed rules and fictional data. No live AI, WhatsApp or sales team is connected.'
  ]);
- const link=el('a','','View project overview →');link.href='https://lukerayan-wq.github.io/ai-sales-advisor-public/';body.append(link);
+ const link=el('a','','View case study →');link.href='https://lukerayan-wq.github.io/advisor.html';body.append(link);
 }
 function initAdvisor(){
  document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon));
  $('clock').textContent=timeNow();
  initRows();
- $('reset-chat').onclick=()=>{begin('intro');$('advance').focus()};
+ $('reset-chat').onclick=()=>launchA(mode==='free'?3:routesA.indexOf(journey));
  $('advance').onclick=advance;
  $('explore').onclick=()=>begin('free');
  const input=$('customer-input');
@@ -903,18 +982,161 @@ function initAdvisor(){
   const link=el('a','','View case study →');link.href='https://lukerayan-wq.github.io/advisor.html';body.append(link);
  };
  begin('intro');
+ $('playA').onclick=()=>launchA(0);
+ $('chooseA').onclick=$('returnA').onclick=()=>screenA('choicesA');
+ const home=document.querySelector('.identity');
+ home.role='button';home.tabIndex=0;home.title='Return to start';
+ home.onclick=document.querySelector('[data-home]').onclick=()=>screenA('entry');
+ home.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();home.click()}};
+ document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>launchA(+b.dataset.case));
 }
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',initAdvisor);
 
 </script>
-</head>
-<body>
-<a class="skip" href="#advance">Skip to demo controls</a>
+<style>
+.rush{align-self:center;position:relative;width:100%;max-width:670px;margin:auto;background:radial-gradient(ellipse,#13706877,transparent 70%)}
+.rush svg{width:100%;height:auto;display:block;font-family:inherit}
+.rush button{position:absolute;right:3%;top:1%;width:44px;height:44px;display:grid;place-items:center;background:transparent;color:white;border:0;opacity:.56;cursor:pointer;transition:opacity .18s}
+.rush button:hover,.rush button:focus-visible{opacity:1}
+.rush button:focus-visible{outline:2px solid #92f8cb;outline-offset:-4px;border-radius:50%}
+.rush button svg{width:14px;height:14px;fill:currentColor}
+/* One 14-second cycle includes the 9-second scene and 5-second hold. */
+@keyframes walkUp{0%,25.71429%{opacity:0;transform:translate(-138px,16px)}28.28571%{opacity:1;transform:translate(-82px,4px)}30.21429%{transform:translate(-39px,9px)}32.78571%,100%{opacity:1;transform:none}}
+@keyframes quoteIn{0%,32.78571%{opacity:0;transform:translate(0,9px) scale(.94)}37.92857%,100%{opacity:1;transform:none}}
+.rush .motion.buyer{animation:walkUp 14s linear both infinite}
+.rush .motion.quote{animation:quoteIn 14s cubic-bezier(.22,1,.36,1) both infinite;transform-origin:194px 500px}
+.rush>svg{overflow:hidden}
+.rush .motion{animation-duration:14s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:ease-in-out;transform-box:view-box}
+.rush.frozen .motion{animation-play-state:paused}
+@keyframes lean{0%,9.00000%{transform:rotate(-8deg)}14.14286%,27.64286%{transform:rotate(9deg)}32.14286%,35.35714%{transform:rotate(3deg)}41.78571%,100%{transform:translate(-12px,15px) rotate(-13deg)}}
+@keyframes lift{0%,8.35714%{transform:translate(14px,32px) rotate(22deg)}14.14286%,100%{transform:none}}
+@keyframes sigh{0%,34.71429%{transform:rotate(68deg)}43.71429%,100%{transform:none}}
+@keyframes stress{0%,41.78571%{opacity:0}45.00000%,100%{opacity:1}}
+@keyframes buzz{0%,9.00000%,12.21429%,19.92857%,23.14286%,30.21429%,33.42857%,39.85714%,43.07143%,100%{transform:none}10.28571%,21.21429%,31.50000%,41.14286%{transform:rotate(-8deg)}11.57143%,22.50000%,32.78571%,42.42857%{transform:rotate(6deg)}}
+@media(max-width:750px){.rush{max-width:480px;margin-top:4px}.rush button{font-size:12px;padding:6px 9px}}
+@keyframes query0{0%,8.35714%{opacity:0;transform:translateY(14px)}10.92857%,100%{opacity:1;transform:none}}
+@keyframes query1{0%,19.28571%{opacity:0;transform:translateY(14px)}21.85714%,100%{opacity:1;transform:none}}
+@keyframes query2{0%,29.57143%{opacity:0;transform:translateY(14px)}32.14286%,100%{opacity:1;transform:none}}
+@keyframes query3{0%,39.21429%{opacity:0;transform:translateY(14px)}41.78571%,100%{opacity:1;transform:none}}
+.rush.still .motion{animation:none}
+.rush.once .motion{animation-iteration-count:1;animation-duration:14s}
+</style><style>
+#entry .actionsA button{transition:transform .2s ease-out,background-color .22s ease,box-shadow .22s ease,color .2s ease;text-decoration:none;transform:none}
+#playA{min-width:10em}
+#entry .actionsA button:focus-visible{outline:3px solid white;outline-offset:5px}
+@media (hover:hover){
+ #entry #playA:hover{background-color:#b1ffdc;box-shadow:0 10px 24px #001b2255,0 0 20px #92f8cb26;transform:translateY(-2px)}
+ #entry #chooseA:hover{color:#92f8cb}
+}
+#entry #playA:active{transform:translateY(0);background-color:#7eeabb;box-shadow:0 2px 6px #001b2233}
+@media(prefers-reduced-motion:reduce){#entry .actionsA button{transition:none}#entry #playA:hover{transform:none}}
+</style></head>
+<body data-screen="entry">
+<a class="skip" href="#playA">Skip to demo controls</a>
 <header><div class="wrap nav">
  <div class="identity"><span class="logo" data-icon="logo"></span><h1>AI Sales Advisor</h1><span class="tag">Interactive demo</span></div>
- <nav><button id="help" aria-label="How it works"><i data-icon="help"></i>How it works</button><a href="https://lukerayan-wq.github.io/"><i data-icon="back"></i>Portfolio</a></nav>
+ <nav><button id="returnA" hidden>Scenarios</button><button id="help" aria-label="How it works"><i data-icon="help"></i>About</button><a href="https://lukerayan-wq.github.io/"><i data-icon="back"></i>Portfolio</a></nav>
 </div></header>
-<main class="wrap">
+<section id="entry">
+<div class="stageA"><div class="pitchA">
+<div class="labelA">WhatsApp sales assistant</div>
+<h2>Let AI handle<br>the questions.<br><em>Let your team<br>close the sale.</em></h2>
+<p>A buyer at the counter needs 10 laptops for new staff by Friday. You’re checking delivery dates, but your phone keeps buzzing. Let AI answer routine WhatsApp questions so you can give the customer in front of you your full attention.</p>
+<div class="actionsA"><button class="primaryA" id="playA">Start demo</button><button id="chooseA">Explore scenarios</button></div>
+<small>6 steps · About a minute · No typing needed</small></div>
+<div class="rush"><svg viewBox="0 0 600 662" role="img" aria-label="WhatsApp questions pile up. The salesperson looks down at his phone and holds his head while a customer at the counter needs a quote for ten ThinkPad T14s with 16GB RAM by Friday.">
+<defs>
+<linearGradient id="shirt" x2="0.9" y2="1"><stop stop-color="#86f6cd"/><stop offset="1" stop-color="#14ab98"/></linearGradient>
+<linearGradient id="metal" x2="1" y2="1"><stop stop-color="#e3eef2"/><stop offset="1" stop-color="#7899af"/></linearGradient>
+</defs>
+<circle cx="311" cy="327" r="194" fill="#20847b" opacity=".22"/>
+<circle cx="311" cy="327" r="216" fill="none" stroke="#76efd1" stroke-opacity=".14"/>
+<rect x="202" y="302" width="220" height="184" rx="48" fill="#092333"/>
+<path fill="url(#shirt)" d="M179 468L203 376Q211 346 284 334H342Q413 344 420 385L438 468Z"/>
+<path fill="#0c877e" d="M269 337Q311 420 360 337L333 332H286Z"/>
+<rect x="289" y="297" width="49" height="62" rx="21" fill="#cb7758"/>
+<g class="motion" style="animation-name:lean;transform-origin:313px 329px">
+<path fill="#f7af7c" d="M254 251Q258 203 315 209Q380 207 369 279Q366 329 328 337Q269 342 260 280Z"/>
+<circle cx="258" cy="281" r="13" fill="#ec966d"/><circle cx="369" cy="276" r="12" fill="#ec966d"/>
+<path fill="#101e30" d="M253 269Q229 231 259 215Q247 202 248 184Q262 198 294 190Q360 166 367 219Q398 224 370 273L360 276L349 231Q326 254 271 247L265 277Z"/>
+<path fill="none" stroke="#344961" stroke-width="6" stroke-linecap="round" d="M267 216Q297 220 316 207"/>
+</g>
+<path d="M226 377L185 450M394 380L447 452" stroke="#29bda6" stroke-width="54" stroke-linecap="round"/>
+<g class="motion" style="animation-name:sigh;transform-origin:185px 450px">
+<path d="M185 450L236 311" stroke="#f5ab7b" stroke-width="34" stroke-linecap="round"/>
+<path d="M185 450L217 368" stroke="#52d8b6" stroke-width="48" stroke-linecap="round"/>
+<rect x="221" y="268" width="39" height="63" rx="19" fill="#f5ab7b" transform="rotate(16 240 300)"/>
+</g>
+<g class="motion" style="animation-name:lift;transform-origin:447px 452px">
+<path d="M447 452L425 394" stroke="#f3a172" stroke-width="38" stroke-linecap="round"/>
+<g class="motion" style="animation-name:buzz;transform-origin:426px 382px">
+<g transform="rotate(12 426 382)"><rect x="394" y="307" width="59" height="99" rx="11" fill="#11273b" stroke="#91b7bc" stroke-width="3"/><circle cx="407" cy="320" r="6" fill="#416074"/>
+<path d="M451 365L450 389Q450 408 420 408" fill="none" stroke="#ffb986" stroke-width="19" stroke-linecap="round"/></g></g></g>
+<path class="motion" style="animation-name:stress" d="M184 279L156 266M202 248L184 222M228 228L224 208" fill="none" stroke="#ffb459" stroke-width="9" stroke-linecap="round"/>
+<rect x="34" y="470" width="532" height="12" rx="6" fill="#85cfbf"/>
+<path d="M69 360Q66 349 78 349H266Q278 349 280 361L305 463H94Z" fill="url(#metal)"/>
+<rect x="93" y="458" width="264" height="12" rx="6" fill="#d3e3ea"/>
+<circle cx="185" cy="407" r="12" fill="#f4ffff"/>
+<path d="M533 426Q565 418 550 446L529 452" fill="none" stroke="#ec9751" stroke-width="8"/>
+<rect x="487" y="411" width="51" height="59" rx="10" fill="#ffbc68"/>
+<g class="motion buyer" stroke-linejoin="round">
+<path fill="#112b40" stroke="#84b7b1" stroke-width="3" d="M24 599Q24 531 56 517L88 501L90 478Q61 458 62 416C60 335 164 334 168 401L166 416L179 438L166 442L164 461Q163 478 140 477L140 498L178 519Q205 534 211 599Z"/>
+<path fill="#0b1d2d" d="M64 426Q51 346 119 353Q169 355 176 398Q151 395 142 410L139 430Q124 414 122 437Q124 452 135 452Q113 454 93 481Q69 467 64 426Z"/>
+<path fill="#315169" d="M84 492L142 489L158 508L116 528L69 509Z"/>
+<path fill="#203f55" d="M24 599Q26 534 66 511L115 534L157 511Q205 532 211 599Z"/>
+</g>
+<g class="motion quote">
+<path fill="#fff1d6" d="M252 489H473C491 489 501 499 501 517V616C501 634 491 644 473 644H241C223 644 213 634 213 616V544C213 523 201 511 186 500C182 497 184 493 189 494C209 498 228 489 252 489Z"/>
+<text x="235" y="520" font-size="19" font-weight="700" fill="#8b4814">Walk-in customer</text>
+<text x="235" y="549" font-size="22" fill="#112c39" font-weight="600">Can I get a quote for</text>
+<text x="235" y="576" font-size="22" fill="#112c39" font-weight="600">10 ThinkPad T14s with</text>
+<text x="235" y="603" font-size="22" fill="#112c39" font-weight="600">16GB RAM? Can you</text>
+<text x="235" y="630" font-size="22" fill="#112c39" font-weight="600">deliver by this Friday?</text>
+</g>
+<g fill="#7feccd"><path d="M34 166Q34 149 51 149H126Q143 149 143 166Q143 183 126 183H51Q34 183 34 166Z"/></g>
+<text x="88" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#083c39">WhatsApp</text>
+<g class="motion" style="animation-name:query0"><rect x="34" y="15" width="401" height="51" rx="19" fill="#f4fffa"/><path fill="#f4fffa" d="M34 40v33l28 -18Z"/><text x="51" y="48" font-size="22" font-weight="600" fill="#073d39">Hi, any laptops around RM1,000?</text></g><g class="motion" style="animation-name:query1"><rect x="86" y="76" width="469" height="51" rx="19" fill="#f4fffa"/><path fill="#f4fffa" d="M86 101v33l28 -18Z"/><text x="103" y="109" font-size="23" font-weight="600" fill="#073d39">Is the HP EliteBook 840 still in stock?</text></g><g class="motion" style="animation-name:query2"><rect x="164" y="137" width="335" height="51" rx="19" fill="#f4fffa"/><path fill="#f4fffa" d="M164 162v33l28 -18Z"/><text x="181" y="170" font-size="23" font-weight="600" fill="#073d39">Is it new or refurbished?</text></g><g class="motion" style="animation-name:query3"><rect x="391" y="209" width="204" height="78" rx="19" fill="#f4fffa"/><path fill="#f4fffa" d="M391 261v33l28 -18Z"/><text x="408" y="242" font-size="22" font-weight="600" fill="#073d39">How long is<tspan x="408" dy="26">the warranty?</tspan></text></g></svg><button type="button" aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></div></div>
+<script>
+(()=>{
+const box=document.querySelector('.rush'),btn=box.querySelector('button'),last=box.querySelector('.motion');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+const icons={Pause:'M3 2h3.5v12H3zM9.5 2H13v12H9.5z',Play:'M3 1.5L14 8 3 14.5Z',Replay:'M2 1v6h6L5.6 4.6A4.5 4.5 0 1 1 3.5 9H1.4A6.6 6.6 0 1 0 4 3.1Z'};
+function control(action){
+ btn.dataset.action=action;
+ btn.setAttribute('aria-label',action+' animation');
+ btn.querySelector('path').setAttribute('d',icons[action]);
+}
+function motionPreference(){
+ box.classList.remove('frozen','once');
+ box.classList.toggle('still',reduced.matches);
+ control(reduced.matches?'Replay':'Pause');
+}
+last.addEventListener('animationend',()=>{
+ if(box.classList.contains('once')) motionPreference();
+});
+reduced.addEventListener('change',motionPreference);
+motionPreference();
+btn.onclick=()=>{
+ if(box.classList.contains('still')){
+  box.classList.remove('still');
+  box.classList.add('once');
+  control('Pause');
+ }else control(box.classList.toggle('frozen')?'Play':'Pause');
+};
+})();
+</script>
+<div class="footA">Browser simulation · Fictional stock · No live AI or WhatsApp</div></section>
+<section id="choicesA" class="innerA" hidden>
+<button data-home>← Back to start</button><h2 tabindex="-1">What would you like to try?</h2>
+<p>Play the customer. Follow a conversation or write your own messages.</p>
+<div class="gridA">
+<button data-case="0"><strong>From enquiry to handover</strong>Change your requirements, check stock and ask a salesperson to help you buy a laptop.<span>Start conversation →</span></button>
+<button data-case="1"><strong>Does RM1,000 count?</strong>See how “below RM1,000” and “up to RM1,000” change the shortlist.<span>Test the limit →</span></button>
+<button data-case="2"><strong>What if it’s sold out?</strong>Ask for an HP ProBook and check an alternative that’s in stock.<span>Check availability →</span></button>
+<button data-case="3"><strong>Ask your own questions</strong>Try a budget, exclude a brand or ask for a person. Use fictional details only.<span>Open chat →</span></button></div></section>
+<section id="handoverA" class="innerA" hidden></section>
+<main id="work" class="wrap" hidden>
  <section class="coach" id="coach" aria-label="Customer walkthrough">
   <div class="story" aria-live="polite">
    <div id="progress" class="kicker"></div>
@@ -963,7 +1185,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',in
   </section>
   <section class="desk" aria-label="Sales desk · simulation">
    <div class="desk-head">
-    <div><div class="kicker"><span></span>Sales desk · simulation</div><h2>What the advisor checks</h2><p class="desk-note">Your messages update the requirements and stock results automatically.</p></div>
+    <div><div class="kicker"><span></span>Sales desk · simulation</div><h2>What the advisor checks</h2><p class="desk-note"><strong>Local AI prototype</strong> · Qwen runs on your own hardware through Ollama, with no per-token API fees. This demo uses simulated replies.</p></div>
     <button id="takeover"><i data-icon="user"></i><span>Take over</span></button>
    </div>
    <div class="preferences" aria-live="polite">
